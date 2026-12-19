@@ -32,6 +32,64 @@
       "median_seconds": 0.013839,
       "min_seconds": 0.013229,
       "max_seconds": 0.022859
+    },
+    {
+      "name": "q5b_rank_alternative",
+      "title": "5(b) alternativ — eyni hesablama RANK ilə (müqayisə)",
+      "rows": 33,
+      "columns": [
+        "year",
+        "month",
+        "revenue_rank",
+        "item_id",
+        "title",
+        "category",
+        "events",
+        "tickets",
+        "revenue"
+      ],
+      "params": {
+        "year": 2026,
+        "top_n": 3
+      },
+      "runs": 3,
+      "times_seconds": [
+        0.016427,
+        0.017348,
+        0.016593
+      ],
+      "median_seconds": 0.016593,
+      "min_seconds": 0.016427,
+      "max_seconds": 0.017348
+    },
+    {
+      "name": "q5b_top3_items_monthly",
+      "title": "5(b) Hər ay üçün TOP-3 film — DENSE_RANK + QUALIFY",
+      "rows": 33,
+      "columns": [
+        "year",
+        "month",
+        "revenue_rank",
+        "item_id",
+        "title",
+        "category",
+        "events",
+        "tickets",
+        "revenue"
+      ],
+      "params": {
+        "year": 2026,
+        "top_n": 3
+      },
+      "runs": 3,
+      "times_seconds": [
+        0.026149,
+        0.017344,
+        0.0171
+      ],
+      "median_seconds": 0.017344,
+      "min_seconds": 0.0171,
+      "max_seconds": 0.026149
     }
   ]
 }
