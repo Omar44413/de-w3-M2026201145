@@ -1,0 +1,281 @@
+{
+  "student_id": "M2026201145",
+  "test_database": "data/db/w3_injection_test_2026201145.duckdb (lokal, birdəfəlik, silindi)",
+  "safe_sql_template": "SELECT b.branch_key,\n       b.branch_name,\n       (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events,\n       (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue\nFROM dim_branch AS b\nWHERE b.branch_name = :branch_name\nORDER BY b.branch_key",
+  "summary": {
+    "attacks_total": 5,
+    "attacks_worked_on_unsafe": 5,
+    "attacks_blocked_by_safe": 5,
+    "test_db_deleted": true
+  },
+  "cases": [
+    {
+      "id": "normal",
+      "label": "Adi axtarış (nəzarət)",
+      "payload": "Xətai",
+      "is_attack": false,
+      "unsafe": {
+        "sql": "SELECT b.branch_key, b.branch_name, (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events, (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue FROM dim_branch AS b WHERE b.branch_name = 'Xətai' ORDER BY b.branch_key",
+        "rows": [
+          {
+            "branch_key": 3,
+            "branch_name": "Xətai",
+            "events": 8347,
+            "revenue": 422009.01
+          }
+        ],
+        "row_count": 1,
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ]
+      },
+      "safe": {
+        "sql": "SELECT b.branch_key,\n       b.branch_name,\n       (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events,\n       (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue\nFROM dim_branch AS b\nWHERE b.branch_name = $1\nORDER BY b.branch_key",
+        "rows": [
+          {
+            "branch_key": 3,
+            "branch_name": "Xətai",
+            "events": 8347,
+            "revenue": 422009.01
+          }
+        ],
+        "row_count": 1,
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ]
+      },
+      "unsafe_injection_worked": false,
+      "safe_blocked": true
+    },
+    {
+      "id": "or_tautology",
+      "label": "OR tautologiyası: bütün filialları qaytarır",
+      "payload": "Xətai' OR '1'='1",
+      "is_attack": true,
+      "unsafe": {
+        "sql": "SELECT b.branch_key, b.branch_name, (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events, (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue FROM dim_branch AS b WHERE b.branch_name = 'Xətai' OR '1'='1' ORDER BY b.branch_key",
+        "rows": [
+          {
+            "branch_key": 1,
+            "branch_name": "Nərimanov",
+            "events": 8428,
+            "revenue": 432699.7
+          },
+          {
+            "branch_key": 2,
+            "branch_name": "Nəsimi",
+            "events": 8225,
+            "revenue": 424208.12
+          },
+          {
+            "branch_key": 3,
+            "branch_name": "Xətai",
+            "events": 8347,
+            "revenue": 422009.01
+          }
+        ],
+        "row_count": 3,
+        "unique_branch_names": [
+          "Nərimanov",
+          "Nəsimi",
+          "Xətai"
+        ],
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "safe": {
+        "sql": "SELECT b.branch_key,\n       b.branch_name,\n       (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events,\n       (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue\nFROM dim_branch AS b\nWHERE b.branch_name = $1\nORDER BY b.branch_key",
+        "rows": [],
+        "row_count": 0,
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "unsafe_injection_worked": true,
+      "safe_blocked": true
+    },
+    {
+      "id": "comment_tautology",
+      "label": "OR tautologiyası + şərh:",
+      "payload": "Xətai' OR '1'='1' --",
+      "is_attack": true,
+      "unsafe": {
+        "sql": "SELECT b.branch_key, b.branch_name, (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events, (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue FROM dim_branch AS b WHERE b.branch_name = 'Xətai' OR '1'='1' --' ORDER BY b.branch_key",
+        "rows": [
+          {
+            "branch_key": 1,
+            "branch_name": "Nərimanov",
+            "events": 8428,
+            "revenue": 432699.7
+          },
+          {
+            "branch_key": 2,
+            "branch_name": "Nəsimi",
+            "events": 8225,
+            "revenue": 424208.12
+          },
+          {
+            "branch_key": 3,
+            "branch_name": "Xətai",
+            "events": 8347,
+            "revenue": 422009.01
+          }
+        ],
+        "row_count": 3,
+        "unique_branch_names": [
+          "Nərimanov",
+          "Nəsimi",
+          "Xətai"
+        ],
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "safe": {
+        "sql": "SELECT b.branch_key,\n       b.branch_name,\n       (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events,\n       (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue\nFROM dim_branch AS b\nWHERE b.branch_name = $1\nORDER BY b.branch_key",
+        "rows": [],
+        "row_count": 0,
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "unsafe_injection_worked": true,
+      "safe_blocked": true
+    },
+    {
+      "id": "union_leak",
+      "label": "UNION ALL ilə saxta sətir (HACKED)",
+      "payload": "Xətai' UNION ALL SELECT 999, 'HACKED', 0, CAST(0 AS DECIMAL(14, 2)) --",
+      "is_attack": true,
+      "unsafe": {
+        "sql": "SELECT b.branch_key, b.branch_name, (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events, (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue FROM dim_branch AS b WHERE b.branch_name = 'Xətai' UNION ALL SELECT 999, 'HACKED', 0, CAST(0 AS DECIMAL(14, 2)) --' ORDER BY b.branch_key",
+        "rows": [
+          {
+            "branch_key": 3,
+            "branch_name": "Xətai",
+            "events": 8347,
+            "revenue": 422009.01
+          },
+          {
+            "branch_key": 999,
+            "branch_name": "HACKED",
+            "events": 0,
+            "revenue": 0.0
+          }
+        ],
+        "row_count": 2,
+        "unique_branch_names": [
+          "HACKED",
+          "Xətai"
+        ],
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "safe": {
+        "sql": "SELECT b.branch_key,\n       b.branch_name,\n       (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events,\n       (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue\nFROM dim_branch AS b\nWHERE b.branch_name = $1\nORDER BY b.branch_key",
+        "rows": [],
+        "row_count": 0,
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "unsafe_injection_worked": true,
+      "safe_blocked": true
+    },
+    {
+      "id": "blind_false",
+      "label": "Boolean-blind oracle: şərti yalan edir (nəticə boş)",
+      "payload": "Xətai' AND 1=0 --",
+      "is_attack": true,
+      "unsafe": {
+        "sql": "SELECT b.branch_key, b.branch_name, (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events, (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue FROM dim_branch AS b WHERE b.branch_name = 'Xətai' AND 1=0 --' ORDER BY b.branch_key",
+        "rows": [],
+        "row_count": 0,
+        "unique_branch_names": [],
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "safe": {
+        "sql": "SELECT b.branch_key,\n       b.branch_name,\n       (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events,\n       (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue\nFROM dim_branch AS b\nWHERE b.branch_name = $1\nORDER BY b.branch_key",
+        "rows": [],
+        "row_count": 0,
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "unsafe_injection_worked": true,
+      "safe_blocked": true
+    },
+    {
+      "id": "stacked_drop",
+      "label": "Stacked query: test bazasında dim_branch cədvəlini silir",
+      "payload": "Xətai'; DROP TABLE dim_branch; --",
+      "is_attack": true,
+      "unsafe": {
+        "sql": "SELECT b.branch_key, b.branch_name, (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events, (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue FROM dim_branch AS b WHERE b.branch_name = 'Xətai'; DROP TABLE dim_branch; --' ORDER BY b.branch_key",
+        "rows": [
+          {
+            "branch_key": 3,
+            "branch_name": "Xətai",
+            "events": 8347,
+            "revenue": 422009.01
+          }
+        ],
+        "row_count": 1,
+        "unique_branch_names": [
+          "Xətai"
+        ],
+        "error": false,
+        "tables_after": [
+          "fact_event"
+        ],
+        "schema_changed": true
+      },
+      "safe": {
+        "sql": "SELECT b.branch_key,\n       b.branch_name,\n       (SELECT COUNT(*) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS events,\n       (SELECT CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) FROM fact_event AS f WHERE f.branch_key = b.branch_key) AS revenue\nFROM dim_branch AS b\nWHERE b.branch_name = $1\nORDER BY b.branch_key",
+        "rows": [],
+        "row_count": 0,
+        "error": false,
+        "tables_after": [
+          "dim_branch",
+          "fact_event"
+        ],
+        "schema_changed": false
+      },
+      "unsafe_injection_worked": true,
+      "safe_blocked": true
+    }
+  ],
+  "seconds": 2.2465
+}
