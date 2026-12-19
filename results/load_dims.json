@@ -1,0 +1,29 @@
+{
+  "schema_statements": 8,
+  "schema_seconds": 0.1214,
+  "student_id": "M2026201145",
+  "database": "C:\\Users\\efend\\OneDrive\\Документы\\Проект по умолчанию\\de-w3-M2026201145\\data\\db\\w3_2026201145.duckdb",
+  "date_range": [
+    "2026-01-01",
+    "2026-11-28"
+  ],
+  "branches": [
+    "Nərimanov",
+    "Nəsimi",
+    "Xətai"
+  ],
+  "counts": {
+    "dim_date": 332,
+    "dim_branch": 3,
+    "dim_item": 300,
+    "dim_person": 800,
+    "fact_event": 0
+  },
+  "insert_seconds": {
+    "dim_branch": 0.0073,
+    "dim_date": 0.0132,
+    "dim_item": 0.4287,
+    "dim_person_initial": 1.6621
+  },
+  "total_seconds": 2.6637
+}
