@@ -1,0 +1,72 @@
+{
+  "student_id": "M2026201145",
+  "counts": {
+    "dim_date": 332,
+    "dim_branch": 3,
+    "dim_item": 300,
+    "dim_person": 842,
+    "fact_event": 25000
+  },
+  "actual": {
+    "events": 25000,
+    "distinct_event_ids": 25000,
+    "tickets": 62322,
+    "revenue": "1278916.83",
+    "min_date_key": 20260101,
+    "max_date_key": 20261128,
+    "distinct_person_versions": 842,
+    "distinct_items": 300,
+    "distinct_branches": 3
+  },
+  "expected": {
+    "events": 25000,
+    "tickets": 62322,
+    "revenue": 1278916.83
+  },
+  "point_in_time_violations": 0,
+  "join_mismatches": 0,
+  "versions_per_event": [
+    {
+      "n_versions": 1,
+      "events": 25000
+    }
+  ],
+  "version_breakdown": [
+    {
+      "is_current": false,
+      "version_kind": "initial",
+      "events": 892,
+      "revenue": "47216.30"
+    },
+    {
+      "is_current": true,
+      "version_kind": "changed",
+      "events": 436,
+      "revenue": "21147.37"
+    },
+    {
+      "is_current": true,
+      "version_kind": "initial",
+      "events": 23672,
+      "revenue": "1210553.16"
+    }
+  ],
+  "benchmark": {
+    "rows": 2000,
+    "bench_rows_loaded": 2000,
+    "set_based_seconds": 0.1088,
+    "executemany_seconds": 2.5544,
+    "speedup": 23.48
+  },
+  "checks": {
+    "rows_25000": true,
+    "revenue_matches_pandas": true,
+    "tickets_match_pandas": true,
+    "distinct_event_ids": true,
+    "point_in_time_versions_ok": true,
+    "price_and_revenue_join_ok": true,
+    "each_event_one_version": true
+  },
+  "load_seconds": 0.3098,
+  "total_seconds": 3.5166
+}
