@@ -54,9 +54,9 @@
   "benchmark": {
     "rows": 2000,
     "bench_rows_loaded": 2000,
-    "set_based_seconds": 0.1053,
-    "executemany_seconds": 2.4861,
-    "speedup": 23.61
+    "set_based_seconds": 0.1058,
+    "executemany_seconds": 2.4904,
+    "speedup": 23.54
   },
   "checks": {
     "rows_25000": true,
@@ -67,6 +67,6 @@
     "price_and_revenue_join_ok": true,
     "each_event_one_version": true
   },
-  "load_seconds": 0.3034,
-  "total_seconds": 3.427
+  "load_seconds": 0.2883,
+  "total_seconds": 3.4126
 }

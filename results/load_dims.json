@@ -1,6 +1,6 @@
 {
   "schema_statements": 8,
-  "schema_seconds": 0.1172,
+  "schema_seconds": 0.1182,
   "student_id": "M2026201145",
   "database": "C:\\Users\\efend\\OneDrive\\Документы\\Проект по умолчанию\\de-w3-M2026201145\\data\\db\\w3_2026201145.duckdb",
   "date_range": [
@@ -20,10 +20,10 @@
     "fact_event": 0
   },
   "insert_seconds": {
-    "dim_branch": 0.0112,
-    "dim_date": 0.0205,
-    "dim_item": 0.4526,
-    "dim_person_initial": 1.6705
+    "dim_branch": 0.0072,
+    "dim_date": 0.0115,
+    "dim_item": 0.4237,
+    "dim_person_initial": 1.6421
   },
-  "total_seconds": 2.6874
+  "total_seconds": 2.6208
 }

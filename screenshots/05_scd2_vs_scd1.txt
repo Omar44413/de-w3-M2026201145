@@ -1,0 +1,21 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:47 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/run_queries.py q5e_scd2_vs_scd1_branch_revenue   # 5(e) tam nəticə
+
+[q5e_scd2_vs_scd1_branch_revenue] branch_name  events_scd2  revenue_scd2  events_scd1  revenue_scd1  events_diff  revenue_diff_scd2_minus_scd1  diff_pct_of_scd1
+  Nərimanov         8129     414710.38         7988     406640.28          141                       8070.10              1.98
+     Nəsimi         8652     443306.80         8650     444085.13            2                       -778.33             -0.18
+      Xətai         8219     420899.65         8362     428191.42         -143                      -7291.77             -1.70
+
+SCD2 (hadisə tarixindəki versiya):  events=25000  revenue=1278916.83 AZN
+SCD1 (cari filial):               events=25000  revenue=1278916.83 AZN
+Fərqlərin cəmi (SCD2 − SCD1):     events=0  revenue=0.00 AZN
+
+Ümumi cəm dəyişmir; fərq yalnız filialı dəyişmiş 42 tamaşaçının köhnə satışlarının
+SCD1-də yeni filiala yazılmasından yaranır (SCD2 tarixi filialı saxlayır).
+

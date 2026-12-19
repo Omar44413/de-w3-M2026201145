@@ -1,0 +1,21 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:46 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/load_dims.py   # sxem + ölçülər (dim_date range() ilə)
+
+=== 3a. Sxem və ölçülərin yüklənməsi (DuckDB + SQLAlchemy) ===
+Sxem yaradıldı: 8 DDL əmri, 0.1182 s
+dim_date aralığı: 2026-01-01 .. 2026-11-28  (332 gün, range() ilə)
+Filiallar: Nərimanov, Nəsimi, Xətai
+Cədvəl sətir sayıları:
+  dim_date        332
+  dim_branch        3
+  dim_item        300
+  dim_person      800
+  fact_event        0
+INSERT müddətləri (s): {"dim_branch": 0.0072, "dim_date": 0.0115, "dim_item": 0.4237, "dim_person_initial": 1.6421}
+

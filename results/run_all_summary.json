@@ -1,55 +1,55 @@
 {
   "student_id": "M2026201145",
-  "ok": false,
-  "total_seconds": 35.79,
+  "ok": true,
+  "total_seconds": 31.39,
   "steps": [
     {
       "step": "validate_raw",
       "command": "python src/validate_raw.py",
       "exit_code": 0,
-      "seconds": 2.035
+      "seconds": 2.052
     },
     {
       "step": "load_dims",
       "command": "python src/load_dims.py",
       "exit_code": 0,
-      "seconds": 4.406
+      "seconds": 4.254
     },
     {
       "step": "scd2",
       "command": "python src/scd2.py",
       "exit_code": 0,
-      "seconds": 2.495
+      "seconds": 2.452
     },
     {
       "step": "load_fact",
       "command": "python src/load_fact.py",
       "exit_code": 0,
-      "seconds": 5.181
+      "seconds": 5.052
     },
     {
       "step": "run_queries",
       "command": "python src/run_queries.py",
       "exit_code": 0,
-      "seconds": 2.418
+      "seconds": 2.43
     },
     {
       "step": "explain_index",
       "command": "python src/explain_index.py",
       "exit_code": 0,
-      "seconds": 12.815
+      "seconds": 8.77
     },
     {
       "step": "injection",
       "command": "python src/injection.py",
       "exit_code": 0,
-      "seconds": 4.002
+      "seconds": 3.93
     },
     {
       "step": "checks",
       "command": "python src/checks.py",
-      "exit_code": 1,
-      "seconds": 2.44
+      "exit_code": 0,
+      "seconds": 2.45
     }
   ]
 }

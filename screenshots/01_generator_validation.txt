@@ -1,0 +1,43 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:46 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/validate_raw.py   # gen_w3.py 2026201145 ilə yaradılmış xam CSV-lər
+
+=== 1. XAM DATANIN PROFİLİ (gen_w3.py 2026201145) ===
+Domen: kinoteatr (tamaşaçı, film, bilet satışı)
+Filiallar: ['Nərimanov', 'Nəsimi', 'Xətai']
+[people] shape=(800, 4)  sütunlar=['person_id', 'name', 'branch', 'plan']
+   person_id       name    branch     plan
+           1 tamaşaçı_1    Nəsimi  premium
+           2 tamaşaçı_2 Nərimanov standart
+           3 tamaşaçı_3    Nəsimi  premium
+[items] shape=(300, 4)  sütunlar=['item_id', 'title', 'category', 'price']
+   item_id  title category  price
+         1 film_1        A  20.28
+         2 film_2        B  23.14
+         3 film_3        D  24.09
+[events] shape=(25000, 6)  sütunlar=['event_id', 'person_id', 'item_id', 'branch', 'event_date', 'quantity']
+   event_id  person_id  item_id    branch event_date  quantity
+          1        265      285 Nərimanov 2026-03-14         1
+          2        724       23     Xətai 2026-10-14         3
+          3        517      197    Nəsimi 2026-02-02         1
+[changes] shape=(45, 4)  sütunlar=['person_id', 'new_branch', 'new_plan', 'changed_at']
+   person_id new_branch new_plan changed_at
+         469  Nərimanov  premium 2026-10-01
+         184     Nəsimi standart 2026-06-01
+         423  Nərimanov standart 2026-11-01
+Boş xanalar: {'people': 0, 'items': 0, 'events': 0, 'changes': 0}
+Təkrarlanan sətirlər: {'people': 0, 'items': 0, 'events': 0, 'changes': 0}
+events.branch sayı: {'Nərimanov': 8428, 'Nəsimi': 8225, 'Xətai': 8347}
+people.branch sayı: {'Nərimanov': 261, 'Nəsimi': 279, 'Xətai': 260}
+people.plan sayı: {'premium': 392, 'standart': 408}
+items.category sayı: {'A': 80, 'B': 61, 'C': 93, 'D': 66}
+  ... (daha çox sətir run_all.log / results daxilində) ...
+OK   [H-plan] düzgünlük    changes: planı dəyişən sətirlər | gözlənilən=17 faktiki=17
+OK   [H-both] düzgünlük    changes: həm filialı, həm planı dəyişən sətirlər | gözlənilən=14 faktiki=14
+OK   [H-order] ardıcıllıq   changes: bir şəxs üçün tarix sırası pozulan hallar | gözlənilən=0 faktiki=0
+

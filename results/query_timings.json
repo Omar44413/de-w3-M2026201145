@@ -25,13 +25,13 @@
       },
       "runs": 3,
       "times_seconds": [
-        0.022698,
-        0.013297,
-        0.013834
+        0.024453,
+        0.013933,
+        0.013437
       ],
-      "median_seconds": 0.013834,
-      "min_seconds": 0.013297,
-      "max_seconds": 0.022698
+      "median_seconds": 0.013933,
+      "min_seconds": 0.013437,
+      "max_seconds": 0.024453
     },
     {
       "name": "q5b_rank_alternative",
@@ -54,13 +54,13 @@
       },
       "runs": 3,
       "times_seconds": [
-        0.018589,
-        0.021944,
-        0.016702
+        0.017672,
+        0.01769,
+        0.017642
       ],
-      "median_seconds": 0.018589,
-      "min_seconds": 0.016702,
-      "max_seconds": 0.021944
+      "median_seconds": 0.017672,
+      "min_seconds": 0.017642,
+      "max_seconds": 0.01769
     },
     {
       "name": "q5b_top3_items_monthly",
@@ -83,13 +83,13 @@
       },
       "runs": 3,
       "times_seconds": [
-        0.01869,
-        0.016865,
-        0.017005
+        0.016885,
+        0.016617,
+        0.018155
       ],
-      "median_seconds": 0.017005,
-      "min_seconds": 0.016865,
-      "max_seconds": 0.01869
+      "median_seconds": 0.016885,
+      "min_seconds": 0.016617,
+      "max_seconds": 0.018155
     },
     {
       "name": "q5c_branch_monthly_growth",
@@ -108,13 +108,13 @@
       },
       "runs": 3,
       "times_seconds": [
-        0.01429,
-        0.014812,
-        0.014238
+        0.014959,
+        0.014457,
+        0.013842
       ],
-      "median_seconds": 0.01429,
-      "min_seconds": 0.014238,
-      "max_seconds": 0.014812
+      "median_seconds": 0.014457,
+      "min_seconds": 0.013842,
+      "max_seconds": 0.014959
     },
     {
       "name": "q5d_unused_items",
@@ -130,13 +130,13 @@
       "params": {},
       "runs": 3,
       "times_seconds": [
-        0.005683,
-        0.006478,
-        0.005086
+        0.006947,
+        0.00535,
+        0.005935
       ],
-      "median_seconds": 0.005683,
-      "min_seconds": 0.005086,
-      "max_seconds": 0.006478
+      "median_seconds": 0.005935,
+      "min_seconds": 0.00535,
+      "max_seconds": 0.006947
     },
     {
       "name": "q5d_unused_items_since",
@@ -154,13 +154,13 @@
       },
       "runs": 3,
       "times_seconds": [
-        0.008327,
-        0.007128,
-        0.007866
+        0.009468,
+        0.008233,
+        0.007318
       ],
-      "median_seconds": 0.007866,
-      "min_seconds": 0.007128,
-      "max_seconds": 0.008327
+      "median_seconds": 0.008233,
+      "min_seconds": 0.007318,
+      "max_seconds": 0.009468
     },
     {
       "name": "q5e_scd2_vs_scd1_branch_revenue",
@@ -179,13 +179,13 @@
       "params": {},
       "runs": 3,
       "times_seconds": [
-        0.013817,
-        0.014228,
-        0.013418
+        0.013478,
+        0.013747,
+        0.013854
       ],
-      "median_seconds": 0.013817,
-      "min_seconds": 0.013418,
-      "max_seconds": 0.014228
+      "median_seconds": 0.013747,
+      "min_seconds": 0.013478,
+      "max_seconds": 0.013854
     }
   ]
 }

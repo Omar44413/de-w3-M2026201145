@@ -2,7 +2,7 @@
 
 - SQL: `queries/q5c_branch_monthly_growth.sql`
 - Parametrlər (bind): `{"year": 2026}`
-- Sətir sayı: 33 · median icra vaxtı: 0.01429 s (3 ölçmə: [0.01429, 0.014812, 0.014238])
+- Sətir sayı: 33 · median icra vaxtı: 0.014457 s (3 ölçmə: [0.014959, 0.014457, 0.013842])
 
 | year | month | branch_name | revenue | prev_revenue | growth_pct |
 | --- | --- | --- | --- | --- | --- |

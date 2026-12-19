@@ -1,0 +1,72 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:47 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ git log --oneline --decorate && git ls-files data/raw data/db && git status --short
+
+$ git log --oneline --decorate
+6f86411 (HEAD -> main) docs: add REPORT, DECISIONS, AI_USAGE and README with real pipeline numbers
+363dd0d build: add run_all.py full rebuild pipeline and refresh results after clean run
+5dd8cec test(integrity): add 87 end-to-end checks for dimensions, SCD2, facts and query invariants
+11e82b7 feat(security): SQL injection demo on disposable local test DB (unsafe concat vs bound parameter)
+ded3f3e feat(perf): 5f EXPLAIN ANALYZE before/after indexes for slowest query with multi-row-group experiment
+e45c78b feat(queries): 5e SCD2-version vs SCD1-current branch revenue comparison
+46d07e5 feat(queries): 5d unused items anti-join (all-time and last-14-days window)
+bd64c5f feat(queries): 5c monthly revenue growth by branch with LAG
+d9866b2 feat(queries): 5b top-3 items per month with DENSE_RANK, QUALIFY and RANK comparison
+49aa514 feat(queries): 5a monthly events and revenue by branch (CTE)
+764a16b feat(load): load fact_event set-based with point-in-time join and benchmark executemany
+c13214c feat(scd2): apply changes to dim_person as SCD Type 2 and add most-changed query
+6f5316d feat(load): create star schema and load dim_date/dim_branch/dim_item/dim_person
+a7b86a3 feat(validate): profile raw kinoteatr CSVs with 47 quality checks
+36d9e50 feat(schema): add DuckDB star schema DDL, Mermaid diagram and hand-drawn schema
+793c296 chore: init project with teacher generator, gitignore and requirements
+
+$ git ls-files data/raw data/db
+data/db/.gitkeep
+data/raw/.gitkeep
+(izlənən faylların ümumi sayı: 69; xam CSV-lər və .duckdb faylı izlənmir)
+
+$ git status --short
+M results/explain_after.json
+ M results/explain_after.txt
+ M results/explain_before.json
+ M results/explain_before.txt
+ M results/explain_index.json
+ M results/fact_load.json
+ M results/injection.json
+ M results/load_dims.json
+ M results/q5a_branch_monthly.md
+ M results/q5b_rank_alternative.md
+ M results/q5b_top3_items_monthly.md
+ M results/q5c_branch_monthly_growth.md
+ M results/q5d_unused_items.md
+ M results/q5d_unused_items_since.md
+ M results/q5e_scd2_vs_scd1_branch_revenue.md
+ M results/query_timings.json
+ M results/run_all.log
+ M results/run_all_summary.json
+ M results/scd2.json
+?? screenshots/01_generator_validation.png
+?? screenshots/01_generator_validation.txt
+?? screenshots/02_load_dims.png
+?? screenshots/02_load_dims.txt
+?? screenshots/03_scd2.png
+?? screenshots/03_scd2.txt
+?? screenshots/04_queries_a_d.png
+?? screenshots/04_queries_a_d.txt
+?? screenshots/05_scd2_vs_scd1.png
+?? screenshots/05_scd2_vs_scd1.txt
+?? screenshots/06_explain_index.png
+?? screenshots/06_explain_index.txt
+?? screenshots/07_sql_injection.png
+?? screenshots/07_sql_injection.txt
+?? screenshots/08_checks.png
+?? screenshots/08_checks.txt
+?? screenshots/09_git_log.png
+?? screenshots/09_git_log.txt
+?? tools/make_screenshots.py
+

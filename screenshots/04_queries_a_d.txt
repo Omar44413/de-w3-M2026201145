@@ -1,0 +1,82 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:47 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/run_queries.py   # 5a–5e (bağlı parametrlərlə; ilk sətirlər)
+
+[q5a_branch_monthly]  33 sətir · median 0.013933 s · parametrlər {'year': 2026}
+   year  month branch_name  events  tickets  revenue
+   2026      1   Nərimanov     780     1935 39311.22
+   2026      1      Nəsimi     719     1840 38455.28
+   2026      1       Xətai     786     1925 37634.73
+   2026      2   Nərimanov     763     1842 38245.77
+   2026      2      Nəsimi     723     1835 37355.97
+   2026      2       Xətai     739     1854 38493.51
+   2026      3   Nərimanov     795     1956 39517.44
+   2026      3      Nəsimi     689     1737 35049.63
+   2026      3       Xətai     741     1887 37534.22
+  ... (24 sətir daha; tam cədvəl results/q5a_branch_monthly.csv)
+
+[q5b_top3_items_monthly]  33 sətir · median 0.016885 s · parametrlər {'year': 2026, 'top_n': 3}
+   year  month  revenue_rank  item_id    title category  events  tickets  revenue
+   2026      1             1      218 film_218        B      13       36  1342.44
+   2026      1             2       69  film_69        D      16       34  1294.38
+   2026      1             3      209 film_209        C      13       37  1233.58
+   2026      2             1       72  film_72        D      11       34  1256.64
+   2026      2             2      114 film_114        D      12       33  1251.69
+   2026      2             3      157 film_157        D      16       49  1239.70
+   2026      3             1      189 film_189        A      15       42  1481.34
+   2026      3             2      218 film_218        B      11       33  1230.57
+   2026      3             3       59  film_59        C      11       30  1089.90
+  ... (24 sətir daha; tam cədvəl results/q5b_top3_items_monthly.csv)
+
+[q5b_rank_alternative]  33 sətir · median 0.017672 s · parametrlər {'year': 2026, 'top_n': 3}
+   year  month  revenue_rank  item_id    title category  events  tickets  revenue
+   2026      1             1      218 film_218        B      13       36  1342.44
+   2026      1             2       69  film_69        D      16       34  1294.38
+   2026      1             3      209 film_209        C      13       37  1233.58
+   2026      2             1       72  film_72        D      11       34  1256.64
+   2026      2             2      114 film_114        D      12       33  1251.69
+   2026      2             3      157 film_157        D      16       49  1239.70
+   2026      3             1      189 film_189        A      15       42  1481.34
+   2026      3             2      218 film_218        B      11       33  1230.57
+   2026      3             3       59  film_59        C      11       30  1089.90
+  ... (24 sətir daha; tam cədvəl results/q5b_rank_alternative.csv)
+
+[q5c_branch_monthly_growth]  33 sətir · median 0.014457 s · parametrlər {'year': 2026}
+   year  month branch_name  revenue  prev_revenue  growth_pct
+   2026      1   Nərimanov 39311.22           NaN         NaN
+   2026      2   Nərimanov 38245.77      39311.22       -2.71
+   2026      3   Nərimanov 39517.44      38245.77        3.32
+   2026      4   Nərimanov 40857.15      39517.44        3.39
+   2026      5   Nərimanov 35606.93      40857.15      -12.85
+   2026      6   Nərimanov 38806.74      35606.93        8.99
+   2026      7   Nərimanov 40127.31      38806.74        3.40
+   2026      8   Nərimanov 39656.49      40127.31       -1.17
+   2026      9   Nərimanov 41209.15      39656.49        3.92
+  ... (24 sətir daha; tam cədvəl results/q5c_branch_monthly_growth.csv)
+
+[q5d_unused_items]  0 sətir · median 0.005935 s · parametrlər {}
+  (0 sətir — bütün 300 film ən azı bir dəfə satılıb)
+
+[q5d_unused_items_since]  8 sətir · median 0.008233 s · parametrlər {'since': '2026-11-15'}
+   item_key  item_id    title category  price
+         74       74  film_74        B  38.69
+         82       82  film_82        B   7.99
+        132      132 film_132        A  38.41
+        136      136 film_136        C  24.30
+        148      148 film_148        A   4.47
+        170      170 film_170        B   8.27
+        291      291 film_291        A  24.38
+        293      293 film_293        C  25.46
+
+[q5e_scd2_vs_scd1_branch_revenue]  3 sətir · median 0.013747 s · parametrlər {}
+  branch_name  events_scd2  revenue_scd2  events_scd1  revenue_scd1  events_diff  revenue_diff_scd2_minus_scd1  diff_pct_of_scd1
+    Nərimanov         8129     414710.38         7988     406640.28          141                       8070.10              1.98
+       Nəsimi         8652     443306.80         8650     444085.13            2                       -778.33             -0.18
+        Xətai         8219     420899.65         8362     428191.42         -143                      -7291.77             -1.70
+
+

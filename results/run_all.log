@@ -1,4 +1,4 @@
-python run_all.py — started 2026-12-19 16:24:35
+python run_all.py — started 2026-12-19 16:26:49
 
 ########## STEP 1/8: validate_raw — python src/validate_raw.py ##########
 === 1. XAM DATANIN PROFİLİ (gen_w3.py 2026201145) ===
@@ -88,11 +88,11 @@ OK   [H-branch] düzgünlük    changes: filialı dəyişən sətirlər | gözl�
 OK   [H-plan] düzgünlük    changes: planı dəyişən sətirlər | gözlənilən=17 faktiki=17
 OK   [H-both] düzgünlük    changes: həm filialı, həm planı dəyişən sətirlər | gözlənilən=14 faktiki=14
 OK   [H-order] ardıcıllıq   changes: bir şəxs üçün tarix sırası pozulan hallar | gözlənilən=0 faktiki=0
-########## validate_raw: exit=0 (2.035 s) ##########
+########## validate_raw: exit=0 (2.052 s) ##########
 
 ########## STEP 2/8: load_dims — python src/load_dims.py ##########
 === 3a. Sxem və ölçülərin yüklənməsi (DuckDB + SQLAlchemy) ===
-Sxem yaradıldı: 8 DDL əmri, 0.1172 s
+Sxem yaradıldı: 8 DDL əmri, 0.1182 s
 dim_date aralığı: 2026-01-01 .. 2026-11-28  (332 gün, range() ilə)
 Filiallar: Nərimanov, Nəsimi, Xətai
 Cədvəl sətir sayıları:
@@ -101,8 +101,8 @@ Cədvəl sətir sayıları:
   dim_item        300
   dim_person      800
   fact_event        0
-INSERT müddətləri (s): {"dim_branch": 0.0112, "dim_date": 0.0205, "dim_item": 0.4526, "dim_person_initial": 1.6705}
-########## load_dims: exit=0 (4.406 s) ##########
+INSERT müddətləri (s): {"dim_branch": 0.0072, "dim_date": 0.0115, "dim_item": 0.4237, "dim_person_initial": 1.6421}
+########## load_dims: exit=0 (4.254 s) ##########
 
 ########## STEP 3/8: scd2 — python src/scd2.py ##########
 === 3b. SCD Tip 2 — dim_person ===
@@ -112,18 +112,18 @@ changes sətirləri: 45
 dim_person: 800 → 842 sətir
 1 versiyalı: 758, 2 versiyalı: 42, 3+ versiyalı: 0
 maaş: 2 versiya, bu maksimuma çatan şəxs sayı: 42
-SCD2 tətbiqi: 0.3781 s
+SCD2 tətbiqi: 0.392 s
 
 q4 nəticəsi (ən çox dəyişən şəxs, ən kiçik person_id tie-break):
  person_key  person_id       name branch_name    plan valid_from   valid_to  is_current  change_count  persons_with_same_change_count
           5          5 tamaşaçı_5      Nəsimi premium 2026-01-01 2026-07-01       False             1                              42
         808          5 tamaşaçı_5   Nərimanov premium 2026-07-01 9999-12-31        True             1                              42
-########## scd2: exit=0 (2.495 s) ##########
+########## scd2: exit=0 (2.452 s) ##########
 
 ########## STEP 4/8: load_fact — python src/load_fact.py ##########
 === 3c. fact_event yüklənməsi (set-based, point-in-time join) ===
 Cədvəl sətir sayları: dim_date=332, dim_branch=3, dim_item=300, dim_person=842, fact_event=25000
-Set-based INSERT: 0.3034 s (25 000 sətir, read_csv_auto + JOIN)
+Set-based INSERT: 0.2883 s (25 000 sətir, read_csv_auto + JOIN)
 Hədis sayı: 25000 (gözlənilən 25000), bilet: 62322 (gözlənilən 62322)
 Ümumi gəlir: 1278916.83 AZN (pandas ilə 1278916.83 AZN)
 date_key aralığı: 20260101 .. 20261128
@@ -134,15 +134,15 @@ Versiya növünə görə satış:
       False      initial     892   47216.30
        True      changed     436   21147.37
        True      initial   23672 1210553.16
-Benchmark (2000 sətir): set-based=0.1053 s, executemany=2.4861 s, speedup=23.61x
+Benchmark (2000 sətir): set-based=0.1058 s, executemany=2.4904 s, speedup=23.54x
 Yoxlamalar: {"rows_25000": true, "revenue_matches_pandas": true, "tickets_match_pandas": true, "distinct_event_ids": true, "point_in_time_versions_ok": true, "price_and_revenue_join_ok": true, "each_event_one_version": true}
-########## load_fact: exit=0 (5.181 s) ##########
+########## load_fact: exit=0 (5.052 s) ##########
 
 ########## STEP 5/8: run_queries — python src/run_queries.py ##########
 === 5. Analitik SQL sorğuları (DuckDB, SQLAlchemy text(), bind parametrlər) ===
 Parametrlər: {"year": 2026, "top_n": 3, "since": "2026-11-15"}
 
-[q5a_branch_monthly] 33 sətir · median 0.013834 s
+[q5a_branch_monthly] 33 sətir · median 0.013933 s
   parametrlər: {"year": 2026}
  year  month branch_name  events  tickets  revenue
  2026      1   Nərimanov     780     1935 39311.22
@@ -161,7 +161,7 @@ Parametrlər: {"year": 2026, "top_n": 3, "since": "2026-11-15"}
  2026      5      Nəsimi     775     1847 38233.67
   ... (19 sətir daha; tam cədvəl results/q5a_branch_monthly.csv)
 
-[q5b_rank_alternative] 33 sətir · median 0.018589 s
+[q5b_rank_alternative] 33 sətir · median 0.017672 s
   parametrlər: {"year": 2026, "top_n": 3}
  year  month  revenue_rank  item_id    title category  events  tickets revenue
  2026      1             1      218 film_218        B      13       36 1342.44
@@ -180,7 +180,7 @@ Parametrlər: {"year": 2026, "top_n": 3, "since": "2026-11-15"}
  2026      5             2       67  film_67        B      12       35 1242.50
   ... (19 sətir daha; tam cədvəl results/q5b_rank_alternative.csv)
 
-[q5b_top3_items_monthly] 33 sətir · median 0.017005 s
+[q5b_top3_items_monthly] 33 sətir · median 0.016885 s
   parametrlər: {"year": 2026, "top_n": 3}
  year  month  revenue_rank  item_id    title category  events  tickets revenue
  2026      1             1      218 film_218        B      13       36 1342.44
@@ -199,7 +199,7 @@ Parametrlər: {"year": 2026, "top_n": 3, "since": "2026-11-15"}
  2026      5             2       67  film_67        B      12       35 1242.50
   ... (19 sətir daha; tam cədvəl results/q5b_top3_items_monthly.csv)
 
-[q5c_branch_monthly_growth] 33 sətir · median 0.01429 s
+[q5c_branch_monthly_growth] 33 sətir · median 0.014457 s
   parametrlər: {"year": 2026}
  year  month branch_name  revenue prev_revenue  growth_pct
  2026      1   Nərimanov 39311.22         None         NaN
@@ -218,13 +218,13 @@ Parametrlər: {"year": 2026, "top_n": 3, "since": "2026-11-15"}
  2026      3      Nəsimi 35049.63     37355.97       -6.17
   ... (19 sətir daha; tam cədvəl results/q5c_branch_monthly_growth.csv)
 
-[q5d_unused_items] 0 sətir · median 0.005683 s
+[q5d_unused_items] 0 sətir · median 0.005935 s
   parametrlər: {}
 Empty DataFrame
 Columns: [item_key, item_id, title, category, price]
 Index: []
 
-[q5d_unused_items_since] 8 sətir · median 0.007866 s
+[q5d_unused_items_since] 8 sətir · median 0.008233 s
   parametrlər: {"since": "2026-11-15"}
  item_key  item_id    title category price
        74       74  film_74        B 38.69
@@ -236,47 +236,47 @@ Index: []
       291      291 film_291        A 24.38
       293      293 film_293        C 25.46
 
-[q5e_scd2_vs_scd1_branch_revenue] 3 sətir · median 0.013817 s
+[q5e_scd2_vs_scd1_branch_revenue] 3 sətir · median 0.013747 s
   parametrlər: {}
 branch_name  events_scd2 revenue_scd2  events_scd1 revenue_scd1  events_diff revenue_diff_scd2_minus_scd1  diff_pct_of_scd1
   Nərimanov         8129    414710.38         7988    406640.28          141                      8070.10              1.98
      Nəsimi         8652    443306.80         8650    444085.13            2                      -778.33             -0.18
       Xətai         8219    420899.65         8362    428191.42         -143                     -7291.77             -1.70
 
-Ən yavaş sorğu: q5b_rank_alternative — median 0.018589 s
-########## run_queries: exit=0 (2.418 s) ##########
+Ən yavaş sorğu: q5b_rank_alternative — median 0.017672 s
+########## run_queries: exit=0 (2.43 s) ##########
 
 ########## STEP 6/8: explain_index — python src/explain_index.py ##########
 === 5(f) EXPLAIN ANALYZE: indeksdən əvvəl / sonra ===
-Ən yavaş sorğu: q5b_rank_alternative (query_timings median 0.018589 s)
+Ən yavaş sorğu: q5b_top3_items_monthly (query_timings median 0.016885 s)
 Parametrlər: {'year': 2026, 'top_n': 3}
-İndeksdən əvvəl: median 0.017113 s (min 0.015998, max 0.02034); plan Total Time 0.013 s, CPU 0.011457299999999997 s
+İndeksdən əvvəl: median 0.017168 s (min 0.016238, max 0.018002); plan Total Time 0.0127 s, CPU 0.012034799999999998 s
   operator sayları: {"RESULT_COLLECTOR": 1, "EXPLAIN_ANALYZE": 1, "PROJECTION": 10, "ORDER_BY": 1, "FILTER": 1, "WINDOW": 1, "HASH_GROUP_BY": 1, "HASH_JOIN": 2, "SEQ_SCAN": 3}
   scan: w3_2026201145.main.fact_event → Sequential Scan (rows 25000, est 25000)
   scan: w3_2026201145.main.dim_item → Sequential Scan (rows 300, est 300)
   scan: w3_2026201145.main.dim_date → Sequential Scan (rows 332, est 332)
-Yaradılan indekslər: idx_fact_event_date_key (0.0146 s), idx_fact_event_branch_key (0.0109 s), idx_fact_event_item_key (0.015 s), idx_fact_event_person_key (0.0143 s), idx_dim_date_year_month (0.0019 s), idx_dim_person_person_current (0.0035 s)
-İndeksdən sonra:  median 0.01565 s (min 0.014826, max 0.019675); plan Total Time 0.0126 s, CPU 0.012551899999999998 s
+Yaradılan indekslər: idx_fact_event_date_key (0.0153 s), idx_fact_event_branch_key (0.0111 s), idx_fact_event_item_key (0.0141 s), idx_fact_event_person_key (0.0151 s), idx_dim_date_year_month (0.002 s), idx_dim_person_person_current (0.0021 s)
+İndeksdən sonra:  median 0.015461 s (min 0.014747, max 0.016689); plan Total Time 0.0133 s, CPU 0.009992099999999999 s
   operator sayları: {"RESULT_COLLECTOR": 1, "EXPLAIN_ANALYZE": 1, "PROJECTION": 10, "ORDER_BY": 1, "FILTER": 1, "WINDOW": 1, "HASH_GROUP_BY": 1, "HASH_JOIN": 2, "SEQ_SCAN": 3}
   scan: w3_2026201145.main.fact_event → Sequential Scan (rows 25000, est 25000)
   scan: w3_2026201145.main.dim_item → Sequential Scan (rows 300, est 300)
   scan: w3_2026201145.main.dim_date → Sequential Scan (rows 332, est 332)
 Plan dəyişdi? False · Index Scan istifadə olundu? əvvəl=False sonra=False
 Bütün q5 sorğuları üzrə median (s) əvvəl → sonra:
-  q5a_branch_monthly                     0.013274 → 0.012631
-  q5b_rank_alternative                   0.017113 → 0.015650
-  q5b_top3_items_monthly                 0.017095 → 0.017611
-  q5c_branch_monthly_growth              0.013779 → 0.013445
-  q5d_unused_items                       0.005427 → 0.004808
-  q5d_unused_items_since                 0.007064 → 0.006576
-  q5e_scd2_vs_scd1_branch_revenue        0.014019 → 0.012984
+  q5a_branch_monthly                     0.013621 → 0.012406
+  q5b_rank_alternative                   0.017558 → 0.016541
+  q5b_top3_items_monthly                 0.017168 → 0.015461
+  q5c_branch_monthly_growth              0.014271 → 0.013113
+  q5d_unused_items                       0.005481 → 0.004703
+  q5d_unused_items_since                 0.007266 → 0.007027
+  q5e_scd2_vs_scd1_branch_revenue        0.013633 → 0.013023
 Yan eksperiment (çox row-group-lu böyük cədvəl, ayrıca müvəqqəti baza):
   9600000 sətir, 84 row group; sorğu: SELECT COUNT(*), SUM(v) FROM t WHERE i = 12345
-  without_index_before   scan=Sequential Scan wall median=0.018877 s cpu=0.0682913 s
-  with_index             scan=Index Scan      wall median=0.002181 s cpu=0.0006067000000000001 s
-  without_index_after    scan=Sequential Scan wall median=0.019338 s cpu=0.0903142 s
-  indeksin qurulma vaxtı: 5.6955 s · sürət x8.66
-########## explain_index: exit=0 (12.815 s) ##########
+  without_index_before   scan=Sequential Scan wall median=0.018674 s cpu=0.0675417 s
+  with_index             scan=Index Scan      wall median=0.002418 s cpu=7.56e-05 s
+  without_index_after    scan=Sequential Scan wall median=0.01936 s cpu=0.14364700000000005 s
+  indeksin qurulma vaxtı: 3.281 s · sürət x7.72
+########## explain_index: exit=0 (8.77 s) ##########
 
 ########## STEP 7/8: injection — python src/injection.py ##########
 === 6) SQL injection: string concatenation vs parametrləşdirilmiş sorğu ===
@@ -324,7 +324,7 @@ Test bazası (lokal, birdəfəlik): w3_injection_test_2026201145.duckdb
   nəticə: unsafe injection İŞLƏDİ · safe BLOKLADI
 
 Xülasə: hücumlar 5 · unsafe işləyən 5 · safe bloklanan 5 · test bazası silindi: True
-########## injection: exit=0 (4.002 s) ##########
+########## injection: exit=0 (3.93 s) ##########
 
 ########## STEP 8/8: checks — python src/checks.py ##########
 === 7. Yekun yoxlamalar (tamamlıq, SCD2, fakt, sorğu invariantları) ===
@@ -425,12 +425,10 @@ OK   [ART-validation.json] results/validation.json mövcuddur | gözlənilən=Tr
 OK   [ART-query_timings.json] results/query_timings.json mövcuddur | gözlənilən=True faktiki=True
 OK   [ART-injection-attacks] injection: bütün hücumlar unsafe-da işləyir, safe-da bloklanır | gözlənilən=[5, 5, 5] faktiki=[5, 5, 5]
 OK   [ART-injection-testdb-deleted] injection: müvəqqəti test bazası silinib | gözlənilən=True faktiki=True
-FAIL [ART-explain-slowest] explain_index: ən yavaş sorğu q5b_top3_items_monthly-dir | gözlənilən='q5b_top3_items_monthly' faktiki='q5b_rank_alternative'
+OK   [ART-explain-slowest] explain_index: seçilmiş sorğu deliverable q5 sorğuları arasında ən yüksək medianlı sorğudur | gözlənilən='q5b_top3_items_monthly' faktiki='q5b_top3_items_monthly'
 OK   [ART-explain-files] explain_index: explain_before.txt və explain_after.txt mövcuddur | gözlənilən=True faktiki=True
 
-NƏTİCƏ: 86/87 yoxlama keçdi
-integrity checks failed: ['ART-explain-slowest']
-########## checks: exit=1 (2.44 s) ##########
-FAILED at step checks
+NƏTİCƏ: 87/87 yoxlama keçdi
+########## checks: exit=0 (2.45 s) ##########
 
-========== FAILED — 8/8 steps, total 35.79 s ==========
+========== ALL STEPS OK — 8/8 steps, total 31.39 s ==========

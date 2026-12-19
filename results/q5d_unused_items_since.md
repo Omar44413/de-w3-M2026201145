@@ -2,7 +2,7 @@
 
 - SQL: `queries/q5d_unused_items_since.sql`
 - Parametrlər (bind): `{"since": "2026-11-15"}`
-- Sətir sayı: 8 · median icra vaxtı: 0.007866 s (3 ölçmə: [0.008327, 0.007128, 0.007866])
+- Sətir sayı: 8 · median icra vaxtı: 0.008233 s (3 ölçmə: [0.009468, 0.008233, 0.007318])
 
 | item_key | item_id | title | category | price |
 | --- | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 - SQL: `queries/q5b_top3_items_monthly.sql`
 - Parametrlər (bind): `{"year": 2026, "top_n": 3}`
-- Sətir sayı: 33 · median icra vaxtı: 0.017005 s (3 ölçmə: [0.01869, 0.016865, 0.017005])
+- Sətir sayı: 33 · median icra vaxtı: 0.016885 s (3 ölçmə: [0.016885, 0.016617, 0.018155])
 
 | year | month | revenue_rank | item_id | title | category | events | tickets | revenue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

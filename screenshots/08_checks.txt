@@ -1,0 +1,39 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:47 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/checks.py   # 7) tamlıq, SCD2, fakt və sorğu invariantları
+
+=== 7. Yekun yoxlamalar (tamamlıq, SCD2, fakt, sorğu invariantları) ===
+--- 1. Cədvəl sətir sayları ---
+OK   [CNT-dim_date] dim_date sətir sayı | gözlənilən=332 faktiki=332
+OK   [CNT-dim_branch] dim_branch sətir sayı | gözlənilən=3 faktiki=3
+OK   [CNT-dim_item] dim_item sətir sayı | gözlənilən=300 faktiki=300
+OK   [CNT-dim_person] dim_person sətir sayı | gözlənilən=842 faktiki=842
+OK   [CNT-fact_event] fact_event sətir sayı | gözlənilən=25000 faktiki=25000
+--- 2. Ölçülər ---
+OK   [DIM-date-range] dim_date min..max tarix | gözlənilən=['2026-01-01', '2026-11-28'] faktiki=['2026-01-01', '2026-11-28']
+OK   [DIM-date-days] dim_date gün sayı (davamlı, 2026-01-01..2026-11-28) | gözlənilən=332 faktiki=332
+OK   [DIM-date-distinct] dim_date unikal full_date | gözlənilən=332 faktiki=332
+OK   [DIM-date-keyfmt] date_key = YYYYMMDD formatı pozulan sətirlər | gözlənilən=0 faktiki=0
+OK   [DIM-date-day] dim_date.day səhv olan sətirlər | gözlənilən=0 faktiki=0
+OK   [DIM-branch-names] dim_branch adları | gözlənilən=['Nərimanov', 'Nəsimi', 'Xətai'] faktiki=['Nərimanov', 'Nəsimi', 'Xətai']
+OK   [DIM-item-natural-key] dim_item unikal item_id sayı | gözlənilən=300 faktiki=300
+OK   [DIM-item-valid] dim_item kateqoriya/qiymət pozulan sətirlər | gözlənilən=0 faktiki=0
+--- 3. SCD2 (dim_person) ---
+OK   [SCD-current-one] hər person_id üçün dəqiq 1 cari versiya (is_current) olmayan şəxslər | gözlənilən=0 faktiki=0
+  ... (daha çox sətir run_all.log / results daxilində) ...
+OK   [ART-scd2.json] results/scd2.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-fact_load.json] results/fact_load.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-load_dims.json] results/load_dims.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-validation.json] results/validation.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-query_timings.json] results/query_timings.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-injection-attacks] injection: bütün hücumlar unsafe-da işləyir, safe-da bloklanır | gözlənilən=[5, 5, 5] faktiki=[5, 5, 5]
+OK   [ART-injection-testdb-deleted] injection: müvəqqəti test bazası silinib | gözlənilən=True faktiki=True
+OK   [ART-explain-slowest] explain_index: seçilmiş sorğu deliverable q5 sorğuları arasında ən yüksək medianlı sorğudur | gözlənilən='q5b_top3_items_monthly' faktiki='q5b_top3_items_monthly'
+OK   [ART-explain-files] explain_index: explain_before.txt və explain_after.txt mövcuddur | gözlənilən=True faktiki=True
+NƏTİCƏ: 87/87 yoxlama keçdi
+

@@ -1,0 +1,22 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:47 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/scd2.py   # changes → dim_person SCD Tip 2 + q4
+
+=== 3b. SCD Tip 2 — dim_person ===
+changes sətirləri: 45
+  tətbiq olunan real dəyişiklik: 42 (closed+inserted=42, same-day update=0)
+  no-op (heç nə dəyişməyən, buraxıldı): 3 → person_id [564, 642, 713]
+dim_person: 800 → 842 sətir
+1 versiyalı: 758, 2 versiyalı: 42, 3+ versiyalı: 0
+maaş: 2 versiya, bu maksimuma çatan şəxs sayı: 42
+SCD2 tətbiqi: 0.392 s
+q4 nəticəsi (ən çox dəyişən şəxs, ən kiçik person_id tie-break):
+ person_key  person_id       name branch_name    plan valid_from   valid_to  is_current  change_count  persons_with_same_change_count
+          5          5 tamaşaçı_5      Nəsimi premium 2026-01-01 2026-07-01       False             1                              42
+        808          5 tamaşaçı_5   Nərimanov premium 2026-07-01 9999-12-31        True             1                              42
+

@@ -1,0 +1,39 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:47 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/explain_index.py   # 5(f) EXPLAIN ANALYZE əvvəl/sonra + indeks eksperimenti
+
+=== 5(f) EXPLAIN ANALYZE: indeksdən əvvəl / sonra ===
+Ən yavaş sorğu: q5b_top3_items_monthly (query_timings median 0.016885 s)
+Parametrlər: {'year': 2026, 'top_n': 3}
+İndeksdən əvvəl: median 0.017168 s (min 0.016238, max 0.018002); plan Total Time 0.0127 s, CPU 0.012034799999999998 s
+  operator sayları: {"RESULT_COLLECTOR": 1, "EXPLAIN_ANALYZE": 1, "PROJECTION": 10, "ORDER_BY": 1, "FILTER": 1, "WINDOW": 1, "HASH_GROUP_BY": 1, "HASH_JOIN": 2, "SEQ_SCAN": 3}
+  scan: w3_2026201145.main.fact_event → Sequential Scan (rows 25000, est 25000)
+  scan: w3_2026201145.main.dim_item → Sequential Scan (rows 300, est 300)
+  scan: w3_2026201145.main.dim_date → Sequential Scan (rows 332, est 332)
+Yaradılan indekslər: idx_fact_event_date_key (0.0153 s), idx_fact_event_branch_key (0.0111 s), idx_fact_event_item_key (0.0141 s), idx_fact_event_person_key (0.0151 s), idx_dim_date_year_month (0.002 s), idx_dim_person_person_current (0.0021 s)
+İndeksdən sonra:  median 0.015461 s (min 0.014747, max 0.016689); plan Total Time 0.0133 s, CPU 0.009992099999999999 s
+  operator sayları: {"RESULT_COLLECTOR": 1, "EXPLAIN_ANALYZE": 1, "PROJECTION": 10, "ORDER_BY": 1, "FILTER": 1, "WINDOW": 1, "HASH_GROUP_BY": 1, "HASH_JOIN": 2, "SEQ_SCAN": 3}
+  scan: w3_2026201145.main.fact_event → Sequential Scan (rows 25000, est 25000)
+  scan: w3_2026201145.main.dim_item → Sequential Scan (rows 300, est 300)
+  scan: w3_2026201145.main.dim_date → Sequential Scan (rows 332, est 332)
+Plan dəyişdi? False · Index Scan istifadə olundu? əvvəl=False sonra=False
+Bütün q5 sorğuları üzrə median (s) əvvəl → sonra:
+  q5a_branch_monthly                     0.013621 → 0.012406
+  q5b_rank_alternative                   0.017558 → 0.016541
+  q5b_top3_items_monthly                 0.017168 → 0.015461
+  q5c_branch_monthly_growth              0.014271 → 0.013113
+  q5d_unused_items                       0.005481 → 0.004703
+  q5d_unused_items_since                 0.007266 → 0.007027
+  q5e_scd2_vs_scd1_branch_revenue        0.013633 → 0.013023
+Yan eksperiment (çox row-group-lu böyük cədvəl, ayrıca müvəqqəti baza):
+  9600000 sətir, 84 row group; sorğu: SELECT COUNT(*), SUM(v) FROM t WHERE i = 12345
+  without_index_before   scan=Sequential Scan wall median=0.018674 s cpu=0.0675417 s
+  with_index             scan=Index Scan      wall median=0.002418 s cpu=7.56e-05 s
+  without_index_after    scan=Sequential Scan wall median=0.01936 s cpu=0.14364700000000005 s
+  indeksin qurulma vaxtı: 3.281 s · sürət x7.72
+

@@ -1,0 +1,48 @@
+$ whoami
+desktop-brtte5l\efend
+$ date
+2026-12-19 16:33:47 +0400
+$ echo "student_id=M2026201145 generator_id=2026201145"
+student_id=M2026201145 generator_id=2026201145
+
+$ python src/injection.py   # 6) concat (unsafe) vs parametrləşdirilmiş (safe), lokal test bazası
+
+=== 6) SQL injection: string concatenation vs parametrləşdirilmiş sorğu ===
+Test bazası (lokal, birdəfəlik): w3_injection_test_2026201145.duckdb
+[normal] Adi axtarış (nəzarət)
+  payload: 'Xətai'
+  UNSAFE SQL: ... WHERE b.branch_name = 'Xətai' ...
+  unsafe → 1 sətir: ['Xətai']
+  safe   → 1 sətir: ['Xətai']
+[or_tautology] OR tautologiyası: bütün filialları qaytarır
+  payload: "Xətai' OR '1'='1"
+  UNSAFE SQL: ... WHERE b.branch_name = 'Xətai' OR '1'='1' ...
+  unsafe → 3 sətir: ['Nərimanov', 'Nəsimi', 'Xətai']
+  safe   → 0 sətir: []
+  nəticə: unsafe injection İŞLƏDİ · safe BLOKLADI
+[comment_tautology] OR tautologiyası + şərh:
+  payload: "Xətai' OR '1'='1' --"
+  UNSAFE SQL: ... WHERE b.branch_name = 'Xətai' OR '1'='1' --' ...
+  unsafe → 3 sətir: ['Nərimanov', 'Nəsimi', 'Xətai']
+  safe   → 0 sətir: []
+  nəticə: unsafe injection İŞLƏDİ · safe BLOKLADI
+[union_leak] UNION ALL ilə saxta sətir (HACKED)
+  payload: "Xətai' UNION ALL SELECT 999, 'HACKED', 0, CAST(0 AS DECIMAL(14, 2)) --"
+  UNSAFE SQL: ... WHERE b.branch_name = 'Xətai' UNION ALL SELECT 999, 'HACKED', 0, CAST(0 AS DECIMAL(14, 2)) --' ...
+  unsafe → 2 sətir: ['Xətai', 'HACKED']
+  safe   → 0 sətir: []
+  nəticə: unsafe injection İŞLƏDİ · safe BLOKLADI
+[blind_false] Boolean-blind oracle: şərti yalan edir (nəticə boş)
+  payload: "Xətai' AND 1=0 --"
+  UNSAFE SQL: ... WHERE b.branch_name = 'Xətai' AND 1=0 --' ...
+  unsafe → 0 sətir: []
+  safe   → 0 sətir: []
+  nəticə: unsafe injection İŞLƏDİ · safe BLOKLADI
+[stacked_drop] Stacked query: test bazasında dim_branch cədvəlini silir
+  payload: "Xətai'; DROP TABLE dim_branch; --"
+  UNSAFE SQL: ... WHERE b.branch_name = 'Xətai'; DROP TABLE dim_branch; --' ...
+  unsafe → 1 sətir: ['Xətai'] · dim_branch SİLİNDİ
+  safe   → 0 sətir: []
+  nəticə: unsafe injection İŞLƏDİ · safe BLOKLADI
+Xülasə: hücumlar 5 · unsafe işləyən 5 · safe bloklanan 5 · test bazası silindi: True
+

@@ -20,8 +20,8 @@
   "persons_at_max_versions": 42,
   "q4_person_id": 5,
   "q4_versions": 2,
-  "apply_seconds": 0.3781,
-  "total_seconds": 0.8966,
+  "apply_seconds": 0.392,
+  "total_seconds": 0.8552,
   "events": [
     {
       "person_id": 184,
