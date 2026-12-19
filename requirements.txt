@@ -1,0 +1,7 @@
+# Həftə 3 — ulduz sxemi və analitik SQL (DuckDB + SQLAlchemy)
+duckdb==2.0.1
+duckdb-engine==0.17.0
+SQLAlchemy==2.1.10
+pandas==3.1.2
+numpy==2.5.5
+pillow==13.0.0

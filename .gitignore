@@ -1,0 +1,14 @@
+# Xam fərdi data repoya yüklənmir — generator ilə istənilən vaxt bərpa olunur.
+data/raw/*
+!data/raw/.gitkeep
+
+# Baza faylı təkrar yaradıla bilər (python run_all.py)
+data/db/*
+!data/db/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
