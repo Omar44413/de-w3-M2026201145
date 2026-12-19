@@ -1,0 +1,87 @@
+=== 1. XAM DATANIN PROFİLİ (gen_w3.py 2026201145) ===
+Domen: kinoteatr (tamaşaçı, film, bilet satışı)
+Filiallar: ['Nərimanov', 'Nəsimi', 'Xətai']
+
+[people] shape=(800, 4)  sütunlar=['person_id', 'name', 'branch', 'plan']
+   person_id       name    branch     plan
+           1 tamaşaçı_1    Nəsimi  premium
+           2 tamaşaçı_2 Nərimanov standart
+           3 tamaşaçı_3    Nəsimi  premium
+[items] shape=(300, 4)  sütunlar=['item_id', 'title', 'category', 'price']
+   item_id  title category  price
+         1 film_1        A  20.28
+         2 film_2        B  23.14
+         3 film_3        D  24.09
+[events] shape=(25000, 6)  sütunlar=['event_id', 'person_id', 'item_id', 'branch', 'event_date', 'quantity']
+   event_id  person_id  item_id    branch event_date  quantity
+          1        265      285 Nərimanov 2026-03-14         1
+          2        724       23     Xətai 2026-10-14         3
+          3        517      197    Nəsimi 2026-02-02         1
+[changes] shape=(45, 4)  sütunlar=['person_id', 'new_branch', 'new_plan', 'changed_at']
+   person_id new_branch new_plan changed_at
+         469  Nərimanov  premium 2026-10-01
+         184     Nəsimi standart 2026-06-01
+         423  Nərimanov standart 2026-11-01
+
+Boş xanalar: {'people': 0, 'items': 0, 'events': 0, 'changes': 0}
+Təkrarlanan sətirlər: {'people': 0, 'items': 0, 'events': 0, 'changes': 0}
+
+events.branch sayı: {'Nərimanov': 8428, 'Nəsimi': 8225, 'Xətai': 8347}
+people.branch sayı: {'Nərimanov': 261, 'Nəsimi': 279, 'Xətai': 260}
+people.plan sayı: {'premium': 392, 'standart': 408}
+items.category sayı: {'A': 80, 'B': 61, 'C': 93, 'D': 66}
+events.quantity sayı: {'1': 6320, '2': 6221, '3': 6276, '4': 6183}
+events.event_date aralığı: 2026-01-01 .. 2026-11-28
+changes.changed_at aralığı: 2026-06-01 .. 2026-11-01
+changes: cəmi=45, real dəyişiklik=42, no-op=3, filial=25 yalnız + 14 hər ikisi, plan=3 yalnız
+no-op person_id-lər: [564, 642, 713]
+events.branch == people.branch payı: 0.3331 (hər şəxsin hadisəsi 3 filialda da var)
+
+=== YOXLAMALAR (47/47 keçdi) ===
+OK   [C1] tamlıq       bütün xam fayllarda boş (NA) xanaların sayı | gözlənilən=0 faktiki=0
+OK   [S-people] sxem         people: sətir və sütun sayı (shape) | gözlənilən=(800, 4) faktiki=(800, 4)
+OK   [S-people-cols] sxem         people: sütun adları | gözlənilən=['person_id', 'name', 'branch', 'plan'] faktiki=['person_id', 'name', 'branch', 'plan']
+OK   [S-items] sxem         items: sətir və sütun sayı (shape) | gözlənilən=(300, 4) faktiki=(300, 4)
+OK   [S-items-cols] sxem         items: sütun adları | gözlənilən=['item_id', 'title', 'category', 'price'] faktiki=['item_id', 'title', 'category', 'price']
+OK   [S-events] sxem         events: sətir və sütun sayı (shape) | gözlənilən=(25000, 6) faktiki=(25000, 6)
+OK   [S-events-cols] sxem         events: sütun adları | gözlənilən=['event_id', 'person_id', 'item_id', 'branch', 'event_date', 'quantity'] faktiki=['event_id', 'person_id', 'item_id', 'branch', 'event_date', 'quantity']
+OK   [S-changes] sxem         changes: sətir və sütun sayı (shape) | gözlənilən=(45, 4) faktiki=(45, 4)
+OK   [S-changes-cols] sxem         changes: sütun adları | gözlənilən=['person_id', 'new_branch', 'new_plan', 'changed_at'] faktiki=['person_id', 'new_branch', 'new_plan', 'changed_at']
+OK   [U-people-key] unikallıq    people.person_id: təkrarlanan açar sayı | gözlənilən=0 faktiki=0
+OK   [U-people-rows] unikallıq    people: tam təkrar sətir sayı | gözlənilən=0 faktiki=0
+OK   [U-items-key] unikallıq    items.item_id: təkrarlanan açar sayı | gözlənilən=0 faktiki=0
+OK   [U-items-rows] unikallıq    items: tam təkrar sətir sayı | gözlənilən=0 faktiki=0
+OK   [U-events-key] unikallıq    events.event_id: təkrarlanan açar sayı | gözlənilən=0 faktiki=0
+OK   [U-events-rows] unikallıq    events: tam təkrar sətir sayı | gözlənilən=0 faktiki=0
+OK   [U-changes-person] unikallıq    changes.person_id: bir şəxsə birdən çox dəyişiklik sətri | gözlənilən=0 faktiki=0
+OK   [U-changes-rows] unikallıq    changes: tam təkrar sətir sayı | gözlənilən=0 faktiki=0
+OK   [K-people] düzgünlük    people.person_id 1..800 ardıcıllığını tam örtür | gözlənilən='list[800]' faktiki='list[800]'
+OK   [K-items] düzgünlük    items.item_id 1..300 ardıcıllığını tam örtür | gözlənilən='list[300]' faktiki='list[300]'
+OK   [K-events] düzgünlük    events.event_id 1..25000 ardıcıllığını tam örtür | gözlənilən='list[25000]' faktiki='list[25000]'
+OK   [R-events-person] düzgünlük    events.person_id → people-da olmayan sətirlər | gözlənilən=0 faktiki=0
+OK   [R-events-item] düzgünlük    events.item_id → items-də olmayan sətirlər | gözlənilən=0 faktiki=0
+OK   [R-changes-person] düzgünlük    changes.person_id → people-da olmayan sətirlər | gözlənilən=0 faktiki=0
+OK   [D-branches] ardıcıllıq   kanonik filial adları (3 filial) | gözlənilən=['Nərimanov', 'Nəsimi', 'Xətai'] faktiki=['Nərimanov', 'Nəsimi', 'Xətai']
+OK   [D-events-branch] ardıcıllıq   events.branch kənar dəyərləri | gözlənilən=0 faktiki=0
+OK   [D-people-branch] ardıcıllıq   people.branch kənar dəyərləri | gözlənilən=0 faktiki=0
+OK   [D-changes-branch] ardıcıllıq   changes.new_branch kənar dəyərləri | gözlənilən=0 faktiki=0
+OK   [D-plans] ardıcıllıq   people.plan dəyərləri yalnız standart/premium | gözlənilən=0 faktiki=0
+OK   [D-changes-plans] ardıcıllıq   changes.new_plan kənar dəyərləri | gözlənilən=0 faktiki=0
+OK   [D-categories] ardıcıllıq   items.category yalnız A/B/C/D | gözlənilən=0 faktiki=0
+OK   [D-quantity] düzgünlük    events.quantity 1..4 aralığından kənar sətirlər | gözlənilən=0 faktiki=0
+OK   [D-price] düzgünlük    items.price ≤ 0 olan sətirlər | gözlənilən=0 faktiki=0
+OK   [T-event-date-parse] düzgünlük    events.event_date oxunmayan tarixlər | gözlənilən=0 faktiki=0
+OK   [T-event-year] vaxtında olma events.event_date 2026-cı ildən kənar tarixlər | gözlənilən=0 faktiki=0
+OK   [T-event-range] vaxtında olma events.event_date aralığı | gözlənilən=['2026-01-01', '2026-11-28'] faktiki=['2026-01-01', '2026-11-28']
+OK   [T-change-date-parse] düzgünlük    changes.changed_at oxunmayan tarixlər | gözlənilən=0 faktiki=0
+OK   [T-change-month-start] ardıcıllıq   changes.changed_at ayın 1-i olmayan sətirlər | gözlənilən=0 faktiki=0
+OK   [T-change-range] vaxtında olma changes.changed_at hadisə aralığından kənar tarixlər | gözlənilən=0 faktiki=0
+OK   [N-nfc] ardıcıllıq   NFC normallaşması pozulan mətn xanaları | gözlənilən=0 faktiki=0
+OK   [N-space] ardıcıllıq   başında/sonunda boşluq olan mətn xanaları | gözlənilən=0 faktiki=0
+OK   [H-noop] düzgünlük    changes: heç nəyi dəyişməyən (no-op) sətirlər | gözlənilən=3 faktiki=3
+OK   [H-effective] düzgünlük    changes: ən azı bir atributu dəyişən sətirlər | gözlənilən=42 faktiki=42
+OK   [H-affected] düzgünlük    changes: dəyişikliyi olan unikal şəxslər | gözlənilən=42 faktiki=42
+OK   [H-branch] düzgünlük    changes: filialı dəyişən sətirlər | gözlənilən=39 faktiki=39
+OK   [H-plan] düzgünlük    changes: planı dəyişən sətirlər | gözlənilən=17 faktiki=17
+OK   [H-both] düzgünlük    changes: həm filialı, həm planı dəyişən sətirlər | gözlənilən=14 faktiki=14
+OK   [H-order] ardıcıllıq   changes: bir şəxs üçün tarix sırası pozulan hallar | gözlənilən=0 faktiki=0
