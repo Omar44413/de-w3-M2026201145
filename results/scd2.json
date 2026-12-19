@@ -1,0 +1,477 @@
+{
+  "student_id": "M2026201145",
+  "changes_rows": 45,
+  "applied_changes": 42,
+  "noop_skipped": 3,
+  "noop_person_ids": [
+    564,
+    642,
+    713
+  ],
+  "closed_and_inserted": 42,
+  "updated_in_place_same_day": 0,
+  "dim_person_before": 800,
+  "dim_person_after": 842,
+  "persons_total": 800,
+  "persons_with_1_version": 758,
+  "persons_with_2_versions": 42,
+  "persons_with_3plus_versions": 0,
+  "max_versions": 2,
+  "persons_at_max_versions": 42,
+  "q4_person_id": 5,
+  "q4_versions": 2,
+  "apply_seconds": 0.3919,
+  "total_seconds": 0.8992,
+  "events": [
+    {
+      "person_id": 184,
+      "changed_at": "2026-06-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 314,
+      "changed_at": "2026-06-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 369,
+      "changed_at": "2026-06-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 464,
+      "changed_at": "2026-06-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 500,
+      "changed_at": "2026-06-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Nərimanov",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 564,
+      "changed_at": "2026-06-01",
+      "action": "noop_skipped",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 642,
+      "changed_at": "2026-06-01",
+      "action": "noop_skipped",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nərimanov",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 708,
+      "changed_at": "2026-06-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 713,
+      "changed_at": "2026-06-01",
+      "action": "noop_skipped",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 799,
+      "changed_at": "2026-06-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 5,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 165,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 240,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 294,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 350,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 413,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 496,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Nəsimi",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 601,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 700,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 754,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 783,
+      "changed_at": "2026-07-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 266,
+      "changed_at": "2026-08-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nəsimi",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 267,
+      "changed_at": "2026-08-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 494,
+      "changed_at": "2026-08-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 503,
+      "changed_at": "2026-08-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 33,
+      "changed_at": "2026-09-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 53,
+      "changed_at": "2026-09-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 116,
+      "changed_at": "2026-09-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 322,
+      "changed_at": "2026-09-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 537,
+      "changed_at": "2026-09-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Nəsimi",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 589,
+      "changed_at": "2026-09-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 54,
+      "changed_at": "2026-10-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 96,
+      "changed_at": "2026-10-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Xətai",
+      "new_branch": "Nəsimi",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 408,
+      "changed_at": "2026-10-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 469,
+      "changed_at": "2026-10-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nərimanov",
+      "old_plan": "standart",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 594,
+      "changed_at": "2026-10-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 666,
+      "changed_at": "2026-10-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 762,
+      "changed_at": "2026-10-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 24,
+      "changed_at": "2026-11-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 203,
+      "changed_at": "2026-11-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Xətai",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 235,
+      "changed_at": "2026-11-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Nəsimi",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 334,
+      "changed_at": "2026-11-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 423,
+      "changed_at": "2026-11-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "standart",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 704,
+      "changed_at": "2026-11-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nəsimi",
+      "new_branch": "Nərimanov",
+      "old_plan": "premium",
+      "new_plan": "standart",
+      "version_from": "2026-01-01"
+    },
+    {
+      "person_id": 729,
+      "changed_at": "2026-11-01",
+      "action": "closed_and_inserted",
+      "old_branch": "Nərimanov",
+      "new_branch": "Xətai",
+      "old_plan": "premium",
+      "new_plan": "premium",
+      "version_from": "2026-01-01"
+    }
+  ]
+}
