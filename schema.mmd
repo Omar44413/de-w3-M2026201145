@@ -1,0 +1,53 @@
+erDiagram
+    dim_date   ||--o{ fact_event : "date_key"
+    dim_person ||--o{ fact_event : "person_key (hadise anindaki versiya)"
+    dim_item   ||--o{ fact_event : "item_key"
+    dim_branch ||--o{ fact_event : "branch_key (satis filiali)"
+    dim_branch ||--o{ dim_person : "branch_key (yasayis filiali)"
+
+    dim_date {
+        INTEGER  date_key   PK "YYYYMMDD"
+        DATE     full_date  UK
+        SMALLINT year
+        SMALLINT quarter
+        SMALLINT month
+        VARCHAR  month_name
+        SMALLINT day
+        SMALLINT day_of_week
+        BOOLEAN  is_weekend
+    }
+
+    dim_person {
+        INTEGER  person_key PK "surroqat acar"
+        INTEGER  person_id  "tebii acar; versiyalar uzre tekrarlanir"
+        VARCHAR  name
+        INTEGER  branch_key FK
+        VARCHAR  plan       "standart | premium"
+        DATE     valid_from
+        DATE     valid_to   "9999-12-31 = cari"
+        BOOLEAN  is_current
+    }
+
+    dim_item {
+        INTEGER  item_key  PK
+        INTEGER  item_id   UK
+        VARCHAR  title
+        VARCHAR  category  "A | B | C | D"
+        DECIMAL  price
+    }
+
+    dim_branch {
+        INTEGER branch_key  PK
+        VARCHAR branch_name UK
+    }
+
+    fact_event {
+        INTEGER  event_id   PK
+        INTEGER  date_key   FK
+        INTEGER  person_key FK
+        INTEGER  item_key   FK
+        INTEGER  branch_key FK
+        SMALLINT quantity
+        DECIMAL  unit_price
+        DECIMAL  revenue    "quantity * unit_price"
+    }
