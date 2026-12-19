@@ -5,7 +5,7 @@
   "params": {
     "year": 2026,
     "top_n": 3,
-    "since": "2026-09-01"
+    "since": "2026-11-15"
   },
   "queries": [
     {
@@ -115,6 +115,52 @@
       "median_seconds": 0.01649,
       "min_seconds": 0.014856,
       "max_seconds": 0.023565
+    },
+    {
+      "name": "q5d_unused_items",
+      "title": "5(d) Heç vaxt istifadə olunmamış filmlər — anti-join",
+      "rows": 0,
+      "columns": [
+        "item_key",
+        "item_id",
+        "title",
+        "category",
+        "price"
+      ],
+      "params": {},
+      "runs": 3,
+      "times_seconds": [
+        0.014936,
+        0.005592,
+        0.004828
+      ],
+      "median_seconds": 0.005592,
+      "min_seconds": 0.004828,
+      "max_seconds": 0.014936
+    },
+    {
+      "name": "q5d_unused_items_since",
+      "title": "5(d) :since tarixindən sonra istifadə olunmamış filmlər — anti-join",
+      "rows": 8,
+      "columns": [
+        "item_key",
+        "item_id",
+        "title",
+        "category",
+        "price"
+      ],
+      "params": {
+        "since": "2026-11-15"
+      },
+      "runs": 3,
+      "times_seconds": [
+        0.008828,
+        0.008528,
+        0.007128
+      ],
+      "median_seconds": 0.008528,
+      "min_seconds": 0.007128,
+      "max_seconds": 0.008828
     }
   ]
 }

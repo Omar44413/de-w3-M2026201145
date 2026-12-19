@@ -40,7 +40,10 @@ def discover_queries(exclude_prefix: str = "q5f") -> list[str]:
 def default_params(engine: Engine) -> dict:
     """Report parameters taken from the warehouse itself (not hard-coded)."""
     year = int(fetch_scalar(engine, "SELECT MAX(year) FROM dim_date"))
-    since = str(fetch_scalar(engine, "SELECT MIN(full_date) FROM dim_date WHERE month = 9"))
+    # :since — pəncərənin başlanğıcı: son 14 gün (max tarix − 13 gün, daxil olmaqla)
+    since = str(
+        fetch_scalar(engine, "SELECT CAST(MAX(full_date) - INTERVAL 13 DAY AS DATE) FROM dim_date")
+    )
     return {"year": year, "top_n": 3, "since": since}
 
 
