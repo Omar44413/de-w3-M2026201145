@@ -161,6 +161,31 @@
       "median_seconds": 0.008528,
       "min_seconds": 0.007128,
       "max_seconds": 0.008828
+    },
+    {
+      "name": "q5e_scd2_vs_scd1_branch_revenue",
+      "title": "5(e) Filiallar üzrə gəlir: SCD2 (tarixi versiya) vs SCD1 (cari filial)",
+      "rows": 3,
+      "columns": [
+        "branch_name",
+        "events_scd2",
+        "revenue_scd2",
+        "events_scd1",
+        "revenue_scd1",
+        "events_diff",
+        "revenue_diff_scd2_minus_scd1",
+        "diff_pct_of_scd1"
+      ],
+      "params": {},
+      "runs": 3,
+      "times_seconds": [
+        0.023494,
+        0.013988,
+        0.013163
+      ],
+      "median_seconds": 0.013988,
+      "min_seconds": 0.013163,
+      "max_seconds": 0.023494
     }
   ]
 }
