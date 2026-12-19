@@ -90,6 +90,31 @@
       "median_seconds": 0.017344,
       "min_seconds": 0.0171,
       "max_seconds": 0.026149
+    },
+    {
+      "name": "q5c_branch_monthly_growth",
+      "title": "5(c) Filiallar üzrə aylıq gəlir artımı % — LAG",
+      "rows": 33,
+      "columns": [
+        "year",
+        "month",
+        "branch_name",
+        "revenue",
+        "prev_revenue",
+        "growth_pct"
+      ],
+      "params": {
+        "year": 2026
+      },
+      "runs": 3,
+      "times_seconds": [
+        0.023565,
+        0.01649,
+        0.014856
+      ],
+      "median_seconds": 0.01649,
+      "min_seconds": 0.014856,
+      "max_seconds": 0.023565
     }
   ]
 }
