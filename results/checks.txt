@@ -1,0 +1,102 @@
+=== 7. Yekun yoxlamalar (tamamlıq, SCD2, fakt, sorğu invariantları) ===
+
+--- 1. Cədvəl sətir sayları ---
+OK   [CNT-dim_date] dim_date sətir sayı | gözlənilən=332 faktiki=332
+OK   [CNT-dim_branch] dim_branch sətir sayı | gözlənilən=3 faktiki=3
+OK   [CNT-dim_item] dim_item sətir sayı | gözlənilən=300 faktiki=300
+OK   [CNT-dim_person] dim_person sətir sayı | gözlənilən=842 faktiki=842
+OK   [CNT-fact_event] fact_event sətir sayı | gözlənilən=25000 faktiki=25000
+
+--- 2. Ölçülər ---
+OK   [DIM-date-range] dim_date min..max tarix | gözlənilən=['2026-01-01', '2026-11-28'] faktiki=['2026-01-01', '2026-11-28']
+OK   [DIM-date-days] dim_date gün sayı (davamlı, 2026-01-01..2026-11-28) | gözlənilən=332 faktiki=332
+OK   [DIM-date-distinct] dim_date unikal full_date | gözlənilən=332 faktiki=332
+OK   [DIM-date-keyfmt] date_key = YYYYMMDD formatı pozulan sətirlər | gözlənilən=0 faktiki=0
+OK   [DIM-date-day] dim_date.day səhv olan sətirlər | gözlənilən=0 faktiki=0
+OK   [DIM-branch-names] dim_branch adları | gözlənilən=['Nərimanov', 'Nəsimi', 'Xətai'] faktiki=['Nərimanov', 'Nəsimi', 'Xətai']
+OK   [DIM-item-natural-key] dim_item unikal item_id sayı | gözlənilən=300 faktiki=300
+OK   [DIM-item-valid] dim_item kateqoriya/qiymət pozulan sətirlər | gözlənilən=0 faktiki=0
+
+--- 3. SCD2 (dim_person) ---
+OK   [SCD-current-one] hər person_id üçün dəqiq 1 cari versiya (is_current) olmayan şəxslər | gözlənilən=0 faktiki=0
+OK   [SCD-persons] dim_person üzrə unikal person_id sayı (xam 800) | gözlənilən=800 faktiki=800
+OK   [SCD-current-rows] cari versiyaların sayı (is_current = TRUE) | gözlənilən=800 faktiki=800
+OK   [SCD-interval-order] valid_from < valid_to pozulan sətirlər | gözlənilən=0 faktiki=0
+OK   [SCD-overlap] eyni şəxsin üst-üstə düşən versiya cütləri [valid_from, valid_to) | gözlənilən=0 faktiki=0
+OK   [SCD-gap] eyni şəxsin ardıcıl versiyaları arasında boşluq (prev.valid_to <> next.valid_from) | gözlənilən=0 faktiki=0
+OK   [SCD-first-from] ilk versiyası 2026-01-01-dən başlamayan şəxslər | gözlənilən=0 faktiki=0
+OK   [SCD-first-rows] valid_from = 2026-01-01 olan ilk versiya sətirləri | gözlənilən=800 faktiki=800
+OK   [SCD-sentinel] is_current ↔ valid_to = 9999-12-31 uyğunsuzluğu | gözlənilən=0 faktiki=0
+OK   [SCD-open-max] cari versiyanın valid_to dəyəri 9999-12-31 olan sətirlər | gözlənilən=800 faktiki=800
+OK   [SCD-versions-dist] versiya sayı bölgüsü {1: 758, 2: 42} | gözlənilən={1: 758, 2: 42} faktiki={1: 758, 2: 42}
+OK   [SCD-total-added] xam people 800 + tətbiq olunan dəyişiklik 42 = 842 | gözlənilən=842 faktiki=842
+OK   [SCD-changes-noop] no-op dəyişiklik sayı (xam faylda) | gözlənilən=3 faktiki=3
+OK   [SCD-changes-applied] real dəyişiklik sayı (xam faylda) | gözlənilən=42 faktiki=42
+OK   [SCD-initial-eq-raw] 2026-01-01 ilk versiyalar xam people ilə eynidir (uyğunsuz sətir) | gözlənilən=0 faktiki=0
+OK   [SCD-current-eq-expected] cari vəziyyət = xam people + 42 real dəyişiklik (uyğunsuz şəxs) | gözlənilən=0 faktiki=0
+OK   [SCD-versions-eq-changes] valid_from > 2026-01-01 olan 42 versiya = 42 real dəyişiklik (person_id, tarix, filial, plan) | gözlənilən=True faktiki=True
+OK   [SCD-changed-versions-closed-old] dəyişmiş şəxslərin köhnə versiyaları is_current = FALSE | gözlənilən=42 faktiki=42
+OK   [SCD-noop-no-version] no-op dəyişikliklər üçün yaradılmış versiya sayı (olmamalıdır) | gözlənilən=0 faktiki=0
+
+--- 4. Fakt (fact_event) ---
+OK   [FACT-events] fact_event sətir sayı | gözlənilən=25000 faktiki=25000
+OK   [FACT-event-ids] unikal event_id sayı | gözlənilən=25000 faktiki=25000
+OK   [FACT-tickets] SUM(quantity) xam CSV ilə | gözlənilən=62322 faktiki=62322
+OK   [FACT-revenue] SUM(revenue) xam CSV-dən pandas hesabı ilə | gözlənilən=1278916.83 faktiki=1278916.83
+OK   [FACT-date-range] fact date_key aralığı | gözlənilən=[20260101, 20261128] faktiki=[20260101, 20261128]
+OK   [FACT-items-used] faktda istifadə olunan unikal film sayı | gözlənilən=300 faktiki=300
+OK   [FACT-branches-used] faktda istifadə olunan filial sayı | gözlənilən=3 faktiki=3
+OK   [FACT-fk-orphans] yetim açar (FK) olan fakt sətirləri | gözlənilən=0 faktiki=0
+OK   [FACT-point-in-time] hadisə tarixi şəxsin versiya aralığından [valid_from, valid_to) kənardadır | gözlənilən=0 faktiki=0
+OK   [FACT-price-revenue] unit_price <> dim_item.price və ya revenue <> quantity × price olan sətirlər | gözlənilən=0 faktiki=0
+OK   [FACT-exactly-one-version] hər hadisənin tarixində şəxsin dəqiq 1 uyğun versiyası olmayan hadisələr | gözlənilən=0 faktiki=0
+OK   [FACT-branch-counts] filial üzrə hadisə sayı xam CSV ilə | gözlənilən={'Nərimanov': 8428, 'Nəsimi': 8225, 'Xətai': 8347} faktiki={'Nərimanov': 8428, 'Nəsimi': 8225, 'Xətai': 8347}
+OK   [FACT-changed-before] dəyişmiş şəxslərin dəyişiklikdən ƏVVƏLKİ hadisələri (ilk versiya, bağlanmış) xam CSV ilə | gözlənilən=892 faktiki=892
+OK   [FACT-changed-after] dəyişmiş şəxslərin dəyişiklikdən SONRAKI hadisələri (yeni cari versiya) xam CSV ilə | gözlənilən=436 faktiki=436
+OK   [FACT-unchanged-current] dəyişməmiş şəxslərin hadisələri (ilk = cari versiya) | gözlənilən=23672 faktiki=23672
+
+--- 5. Sorğu nəticələri (invariantlar) ---
+OK   [Q5A-rows] 5a sətir sayı = 11 ay × 3 filial | gözlənilən=33 faktiki=33
+OK   [Q5A-events] 5a cəm events = 25 000 | gözlənilən=25000 faktiki=25000
+OK   [Q5A-revenue] 5a cəm revenue = fakt cəmi | gözlənilən=1278916.83 faktiki=1278916.83
+OK   [Q5A-months] 5a aylar 1..11, hər ay 3 filial | gözlənilən={1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3} faktiki={1: 3, 2: 3, 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3}
+OK   [Q5A-matches-fact] 5a aylıq cəmlər birbaşa fakt aqreqasiyası ilə eynidir | gözlənilən=True faktiki=True
+OK   [Q5B-rows] 5b sətir sayı = 11 ay × 3 | gözlənilən=33 faktiki=33
+OK   [Q5B-three-per-month] 5b hər ayda DENSE_RANK dəyərləri [1, 2, 3] | gözlənilən={1: [1, 2, 3], 2: [1, 2, 3], 3: [1, 2, 3], 4: [1, 2, 3], 5: [1, 2, 3], 6: [1, 2, 3], 7: [1, 2, 3], 8: [1, 2, 3], 9: [1, 2, 3], 10: [1, 2, 3], 11: [1, 2, 3]} faktiki={1: [1, 2, 3], 2: [1, 2, 3], 3: [1, 2, 3], 4: [1, 2, 3], 5: [1, 2, 3], 6: [1, 2, 3], 7: [1, 2, 3], 8: [1, 2, 3], 9: [1, 2, 3], 10: [1, 2, 3], 11: [1, 2, 3]}
+OK   [Q5B-top3-correct] 5b hər ayın top-3 filmi birbaşa fakt sıralaması ilə eynidir (rank düzgün) | gözlənilən=True faktiki=True
+OK   [Q5B-rank-alt-identical] RANK variantı DENSE_RANK nəticəsi ilə eynidir (bu datada sərhəddə bərabərlik yoxdur) | gözlənilən=True faktiki=True
+OK   [Q5C-rows] 5c sətir sayı = 33 | gözlənilən=33 faktiki=33
+OK   [Q5C-first-month-null] 5c ilk ay (yanvar) growth_pct NULL olan sətirlər (hər filial üçün 1) | gözlənilən=3 faktiki=3
+OK   [Q5C-first-month-ok] 5c NULL growth_pct yalnız month = 1 sətirlərindədir | gözlənilən=True faktiki=True
+OK   [Q5C-formula] 5c growth_pct = 100 × (revenue − prev_revenue) / prev_revenue (max fərq < 0.011) | gözlənilən=True faktiki=True
+OK   [Q5C-prev-revenue-matches] 5c cari ayın revenue dəyəri 5a ilə eynidir | gözlənilən=True faktiki=True
+OK   [Q5D-alltime-rows] 5d heç vaxt istifadə olunmamış film sayı (300 filmdən hamısı satılıb) | gözlənilən=0 faktiki=0
+OK   [Q5D-alltime-zero] 5d nəticə xam fakt ilə eynidir (0 sətir) | gözlənilən=0 faktiki=0
+OK   [Q5D-since-correct] 5d :since=2026-11-15 pəncərəsində satılmayan filmlər (item_key siyahısı) | gözlənilən=[74, 82, 132, 136, 148, 170, 291, 293] faktiki=[74, 82, 132, 136, 148, 170, 291, 293]
+OK   [Q5D-since-count] 5d :since pəncərəsində istifadə olunmamış film sayı | gözlənilən=8 faktiki=8
+OK   [Q5E-rows] 5e sətir sayı = 3 filial | gözlənilən=3 faktiki=3
+OK   [Q5E-events-equal] 5e SCD2 və SCD1 üzrə cəm hadisə sayı bərabər və 25 000 | gözlənilən=[25000, 25000] faktiki=[25000, 25000]
+OK   [Q5E-revenue-scd2] 5e SCD2 üzrə cəm gəlir = fakt cəmi | gözlənilən=1278916.83 faktiki=1278916.83
+OK   [Q5E-revenue-scd1] 5e SCD1 üzrə cəm gəlir = fakt cəmi | gözlənilən=1278916.83 faktiki=1278916.83
+OK   [Q5E-diff-sums-zero] 5e filiallar üzrə fərqlərin cəmi = 0 | gözlənilən=0.0 faktiki=0.0
+OK   [Q5E-diff-nonzero-branches] 5e gəlir fərqi sıfırdan fərqli olan filial sayı (dəyişikliklər təsir edir) | gözlənilən=3 faktiki=3
+OK   [Q5E-diff-formula] 5e revenue_diff = revenue_scd2 − revenue_scd1 | gözlənilən=True faktiki=True
+OK   [Q4-versions] q4 ən çox dəyişən şəxsin bütün versiyaları (2 sətir) | gözlənilən=2 faktiki=2
+OK   [Q4-person] q4 tie-break: 2 versiyalı şəxslərin ən kiçik person_id-si | gözlənilən=5 faktiki=5
+OK   [Q4-one-current] q4 sətirlərində cari versiya sayı | gözlənilən=1 faktiki=1
+OK   [Q4-contiguous] q4 versiyaları kəsilməzdir: [valid_from1, valid_to1) → [valid_to1=valid_from2, 9999-12-31) | gözlənilən=True faktiki=True
+
+--- 6. Artefaktlar ---
+OK   [ART-injection.json] results/injection.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-explain_index.json] results/explain_index.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-scd2.json] results/scd2.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-fact_load.json] results/fact_load.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-load_dims.json] results/load_dims.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-validation.json] results/validation.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-query_timings.json] results/query_timings.json mövcuddur | gözlənilən=True faktiki=True
+OK   [ART-injection-attacks] injection: bütün hücumlar unsafe-da işləyir, safe-da bloklanır | gözlənilən=[5, 5, 5] faktiki=[5, 5, 5]
+OK   [ART-injection-testdb-deleted] injection: müvəqqəti test bazası silinib | gözlənilən=True faktiki=True
+OK   [ART-explain-slowest] explain_index: ən yavaş sorğu q5b_top3_items_monthly-dir | gözlənilən='q5b_top3_items_monthly' faktiki='q5b_top3_items_monthly'
+OK   [ART-explain-files] explain_index: explain_before.txt və explain_after.txt mövcuddur | gözlənilən=True faktiki=True
+
+NƏTİCƏ: 87/87 yoxlama keçdi

@@ -1,0 +1,907 @@
+{
+  "student_id": "M2026201145",
+  "total": 87,
+  "passed": 87,
+  "failed": [],
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "CNT-dim_date",
+      "area": "1. Cədvəl sətir sayları",
+      "check": "dim_date sətir sayı",
+      "expected": 332,
+      "actual": 332,
+      "passed": true
+    },
+    {
+      "id": "CNT-dim_branch",
+      "area": "1. Cədvəl sətir sayları",
+      "check": "dim_branch sətir sayı",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "id": "CNT-dim_item",
+      "area": "1. Cədvəl sətir sayları",
+      "check": "dim_item sətir sayı",
+      "expected": 300,
+      "actual": 300,
+      "passed": true
+    },
+    {
+      "id": "CNT-dim_person",
+      "area": "1. Cədvəl sətir sayları",
+      "check": "dim_person sətir sayı",
+      "expected": 842,
+      "actual": 842,
+      "passed": true
+    },
+    {
+      "id": "CNT-fact_event",
+      "area": "1. Cədvəl sətir sayları",
+      "check": "fact_event sətir sayı",
+      "expected": 25000,
+      "actual": 25000,
+      "passed": true
+    },
+    {
+      "id": "DIM-date-range",
+      "area": "2. Ölçülər",
+      "check": "dim_date min..max tarix",
+      "expected": [
+        "2026-01-01",
+        "2026-11-28"
+      ],
+      "actual": [
+        "2026-01-01",
+        "2026-11-28"
+      ],
+      "passed": true
+    },
+    {
+      "id": "DIM-date-days",
+      "area": "2. Ölçülər",
+      "check": "dim_date gün sayı (davamlı, 2026-01-01..2026-11-28)",
+      "expected": 332,
+      "actual": 332,
+      "passed": true
+    },
+    {
+      "id": "DIM-date-distinct",
+      "area": "2. Ölçülər",
+      "check": "dim_date unikal full_date",
+      "expected": 332,
+      "actual": 332,
+      "passed": true
+    },
+    {
+      "id": "DIM-date-keyfmt",
+      "area": "2. Ölçülər",
+      "check": "date_key = YYYYMMDD formatı pozulan sətirlər",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "DIM-date-day",
+      "area": "2. Ölçülər",
+      "check": "dim_date.day səhv olan sətirlər",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "DIM-branch-names",
+      "area": "2. Ölçülər",
+      "check": "dim_branch adları",
+      "expected": [
+        "Nərimanov",
+        "Nəsimi",
+        "Xətai"
+      ],
+      "actual": [
+        "Nərimanov",
+        "Nəsimi",
+        "Xətai"
+      ],
+      "passed": true
+    },
+    {
+      "id": "DIM-item-natural-key",
+      "area": "2. Ölçülər",
+      "check": "dim_item unikal item_id sayı",
+      "expected": 300,
+      "actual": 300,
+      "passed": true
+    },
+    {
+      "id": "DIM-item-valid",
+      "area": "2. Ölçülər",
+      "check": "dim_item kateqoriya/qiymət pozulan sətirlər",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-current-one",
+      "area": "3. SCD2 (dim_person)",
+      "check": "hər person_id üçün dəqiq 1 cari versiya (is_current) olmayan şəxslər",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-persons",
+      "area": "3. SCD2 (dim_person)",
+      "check": "dim_person üzrə unikal person_id sayı (xam 800)",
+      "expected": 800,
+      "actual": 800,
+      "passed": true
+    },
+    {
+      "id": "SCD-current-rows",
+      "area": "3. SCD2 (dim_person)",
+      "check": "cari versiyaların sayı (is_current = TRUE)",
+      "expected": 800,
+      "actual": 800,
+      "passed": true
+    },
+    {
+      "id": "SCD-interval-order",
+      "area": "3. SCD2 (dim_person)",
+      "check": "valid_from < valid_to pozulan sətirlər",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-overlap",
+      "area": "3. SCD2 (dim_person)",
+      "check": "eyni şəxsin üst-üstə düşən versiya cütləri [valid_from, valid_to)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-gap",
+      "area": "3. SCD2 (dim_person)",
+      "check": "eyni şəxsin ardıcıl versiyaları arasında boşluq (prev.valid_to <> next.valid_from)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-first-from",
+      "area": "3. SCD2 (dim_person)",
+      "check": "ilk versiyası 2026-01-01-dən başlamayan şəxslər",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-first-rows",
+      "area": "3. SCD2 (dim_person)",
+      "check": "valid_from = 2026-01-01 olan ilk versiya sətirləri",
+      "expected": 800,
+      "actual": 800,
+      "passed": true
+    },
+    {
+      "id": "SCD-sentinel",
+      "area": "3. SCD2 (dim_person)",
+      "check": "is_current ↔ valid_to = 9999-12-31 uyğunsuzluğu",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-open-max",
+      "area": "3. SCD2 (dim_person)",
+      "check": "cari versiyanın valid_to dəyəri 9999-12-31 olan sətirlər",
+      "expected": 800,
+      "actual": 800,
+      "passed": true
+    },
+    {
+      "id": "SCD-versions-dist",
+      "area": "3. SCD2 (dim_person)",
+      "check": "versiya sayı bölgüsü {1: 758, 2: 42}",
+      "expected": {
+        "1": 758,
+        "2": 42
+      },
+      "actual": {
+        "1": 758,
+        "2": 42
+      },
+      "passed": true
+    },
+    {
+      "id": "SCD-total-added",
+      "area": "3. SCD2 (dim_person)",
+      "check": "xam people 800 + tətbiq olunan dəyişiklik 42 = 842",
+      "expected": 842,
+      "actual": 842,
+      "passed": true
+    },
+    {
+      "id": "SCD-changes-noop",
+      "area": "3. SCD2 (dim_person)",
+      "check": "no-op dəyişiklik sayı (xam faylda)",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "id": "SCD-changes-applied",
+      "area": "3. SCD2 (dim_person)",
+      "check": "real dəyişiklik sayı (xam faylda)",
+      "expected": 42,
+      "actual": 42,
+      "passed": true
+    },
+    {
+      "id": "SCD-initial-eq-raw",
+      "area": "3. SCD2 (dim_person)",
+      "check": "2026-01-01 ilk versiyalar xam people ilə eynidir (uyğunsuz sətir)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-current-eq-expected",
+      "area": "3. SCD2 (dim_person)",
+      "check": "cari vəziyyət = xam people + 42 real dəyişiklik (uyğunsuz şəxs)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "SCD-versions-eq-changes",
+      "area": "3. SCD2 (dim_person)",
+      "check": "valid_from > 2026-01-01 olan 42 versiya = 42 real dəyişiklik (person_id, tarix, filial, plan)",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "SCD-changed-versions-closed-old",
+      "area": "3. SCD2 (dim_person)",
+      "check": "dəyişmiş şəxslərin köhnə versiyaları is_current = FALSE",
+      "expected": 42,
+      "actual": 42,
+      "passed": true
+    },
+    {
+      "id": "SCD-noop-no-version",
+      "area": "3. SCD2 (dim_person)",
+      "check": "no-op dəyişikliklər üçün yaradılmış versiya sayı (olmamalıdır)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "FACT-events",
+      "area": "4. Fakt (fact_event)",
+      "check": "fact_event sətir sayı",
+      "expected": 25000,
+      "actual": 25000,
+      "passed": true
+    },
+    {
+      "id": "FACT-event-ids",
+      "area": "4. Fakt (fact_event)",
+      "check": "unikal event_id sayı",
+      "expected": 25000,
+      "actual": 25000,
+      "passed": true
+    },
+    {
+      "id": "FACT-tickets",
+      "area": "4. Fakt (fact_event)",
+      "check": "SUM(quantity) xam CSV ilə",
+      "expected": 62322,
+      "actual": 62322,
+      "passed": true
+    },
+    {
+      "id": "FACT-revenue",
+      "area": "4. Fakt (fact_event)",
+      "check": "SUM(revenue) xam CSV-dən pandas hesabı ilə",
+      "expected": 1278916.83,
+      "actual": 1278916.83,
+      "passed": true
+    },
+    {
+      "id": "FACT-date-range",
+      "area": "4. Fakt (fact_event)",
+      "check": "fact date_key aralığı",
+      "expected": [
+        20260101,
+        20261128
+      ],
+      "actual": [
+        20260101,
+        20261128
+      ],
+      "passed": true
+    },
+    {
+      "id": "FACT-items-used",
+      "area": "4. Fakt (fact_event)",
+      "check": "faktda istifadə olunan unikal film sayı",
+      "expected": 300,
+      "actual": 300,
+      "passed": true
+    },
+    {
+      "id": "FACT-branches-used",
+      "area": "4. Fakt (fact_event)",
+      "check": "faktda istifadə olunan filial sayı",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "id": "FACT-fk-orphans",
+      "area": "4. Fakt (fact_event)",
+      "check": "yetim açar (FK) olan fakt sətirləri",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "FACT-point-in-time",
+      "area": "4. Fakt (fact_event)",
+      "check": "hadisə tarixi şəxsin versiya aralığından [valid_from, valid_to) kənardadır",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "FACT-price-revenue",
+      "area": "4. Fakt (fact_event)",
+      "check": "unit_price <> dim_item.price və ya revenue <> quantity × price olan sətirlər",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "FACT-exactly-one-version",
+      "area": "4. Fakt (fact_event)",
+      "check": "hər hadisənin tarixində şəxsin dəqiq 1 uyğun versiyası olmayan hadisələr",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "FACT-branch-counts",
+      "area": "4. Fakt (fact_event)",
+      "check": "filial üzrə hadisə sayı xam CSV ilə",
+      "expected": {
+        "Nərimanov": 8428,
+        "Nəsimi": 8225,
+        "Xətai": 8347
+      },
+      "actual": {
+        "Nərimanov": 8428,
+        "Nəsimi": 8225,
+        "Xətai": 8347
+      },
+      "passed": true
+    },
+    {
+      "id": "FACT-changed-before",
+      "area": "4. Fakt (fact_event)",
+      "check": "dəyişmiş şəxslərin dəyişiklikdən ƏVVƏLKİ hadisələri (ilk versiya, bağlanmış) xam CSV ilə",
+      "expected": 892,
+      "actual": 892,
+      "passed": true
+    },
+    {
+      "id": "FACT-changed-after",
+      "area": "4. Fakt (fact_event)",
+      "check": "dəyişmiş şəxslərin dəyişiklikdən SONRAKI hadisələri (yeni cari versiya) xam CSV ilə",
+      "expected": 436,
+      "actual": 436,
+      "passed": true
+    },
+    {
+      "id": "FACT-unchanged-current",
+      "area": "4. Fakt (fact_event)",
+      "check": "dəyişməmiş şəxslərin hadisələri (ilk = cari versiya)",
+      "expected": 23672,
+      "actual": 23672,
+      "passed": true
+    },
+    {
+      "id": "Q5A-rows",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5a sətir sayı = 11 ay × 3 filial",
+      "expected": 33,
+      "actual": 33,
+      "passed": true
+    },
+    {
+      "id": "Q5A-events",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5a cəm events = 25 000",
+      "expected": 25000,
+      "actual": 25000,
+      "passed": true
+    },
+    {
+      "id": "Q5A-revenue",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5a cəm revenue = fakt cəmi",
+      "expected": 1278916.83,
+      "actual": 1278916.83,
+      "passed": true
+    },
+    {
+      "id": "Q5A-months",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5a aylar 1..11, hər ay 3 filial",
+      "expected": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3,
+        "11": 3
+      },
+      "actual": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3,
+        "11": 3
+      },
+      "passed": true
+    },
+    {
+      "id": "Q5A-matches-fact",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5a aylıq cəmlər birbaşa fakt aqreqasiyası ilə eynidir",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q5B-rows",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5b sətir sayı = 11 ay × 3",
+      "expected": 33,
+      "actual": 33,
+      "passed": true
+    },
+    {
+      "id": "Q5B-three-per-month",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5b hər ayda DENSE_RANK dəyərləri [1, 2, 3]",
+      "expected": {
+        "1": [
+          1,
+          2,
+          3
+        ],
+        "2": [
+          1,
+          2,
+          3
+        ],
+        "3": [
+          1,
+          2,
+          3
+        ],
+        "4": [
+          1,
+          2,
+          3
+        ],
+        "5": [
+          1,
+          2,
+          3
+        ],
+        "6": [
+          1,
+          2,
+          3
+        ],
+        "7": [
+          1,
+          2,
+          3
+        ],
+        "8": [
+          1,
+          2,
+          3
+        ],
+        "9": [
+          1,
+          2,
+          3
+        ],
+        "10": [
+          1,
+          2,
+          3
+        ],
+        "11": [
+          1,
+          2,
+          3
+        ]
+      },
+      "actual": {
+        "1": [
+          1,
+          2,
+          3
+        ],
+        "2": [
+          1,
+          2,
+          3
+        ],
+        "3": [
+          1,
+          2,
+          3
+        ],
+        "4": [
+          1,
+          2,
+          3
+        ],
+        "5": [
+          1,
+          2,
+          3
+        ],
+        "6": [
+          1,
+          2,
+          3
+        ],
+        "7": [
+          1,
+          2,
+          3
+        ],
+        "8": [
+          1,
+          2,
+          3
+        ],
+        "9": [
+          1,
+          2,
+          3
+        ],
+        "10": [
+          1,
+          2,
+          3
+        ],
+        "11": [
+          1,
+          2,
+          3
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "Q5B-top3-correct",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5b hər ayın top-3 filmi birbaşa fakt sıralaması ilə eynidir (rank düzgün)",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q5B-rank-alt-identical",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "RANK variantı DENSE_RANK nəticəsi ilə eynidir (bu datada sərhəddə bərabərlik yoxdur)",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q5C-rows",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5c sətir sayı = 33",
+      "expected": 33,
+      "actual": 33,
+      "passed": true
+    },
+    {
+      "id": "Q5C-first-month-null",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5c ilk ay (yanvar) growth_pct NULL olan sətirlər (hər filial üçün 1)",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "id": "Q5C-first-month-ok",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5c NULL growth_pct yalnız month = 1 sətirlərindədir",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q5C-formula",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5c growth_pct = 100 × (revenue − prev_revenue) / prev_revenue (max fərq < 0.011)",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q5C-prev-revenue-matches",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5c cari ayın revenue dəyəri 5a ilə eynidir",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q5D-alltime-rows",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5d heç vaxt istifadə olunmamış film sayı (300 filmdən hamısı satılıb)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "Q5D-alltime-zero",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5d nəticə xam fakt ilə eynidir (0 sətir)",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "id": "Q5D-since-correct",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5d :since=2026-11-15 pəncərəsində satılmayan filmlər (item_key siyahısı)",
+      "expected": [
+        74,
+        82,
+        132,
+        136,
+        148,
+        170,
+        291,
+        293
+      ],
+      "actual": [
+        74,
+        82,
+        132,
+        136,
+        148,
+        170,
+        291,
+        293
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q5D-since-count",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5d :since pəncərəsində istifadə olunmamış film sayı",
+      "expected": 8,
+      "actual": 8,
+      "passed": true
+    },
+    {
+      "id": "Q5E-rows",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5e sətir sayı = 3 filial",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "id": "Q5E-events-equal",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5e SCD2 və SCD1 üzrə cəm hadisə sayı bərabər və 25 000",
+      "expected": [
+        25000,
+        25000
+      ],
+      "actual": [
+        25000,
+        25000
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q5E-revenue-scd2",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5e SCD2 üzrə cəm gəlir = fakt cəmi",
+      "expected": 1278916.83,
+      "actual": 1278916.83,
+      "passed": true
+    },
+    {
+      "id": "Q5E-revenue-scd1",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5e SCD1 üzrə cəm gəlir = fakt cəmi",
+      "expected": 1278916.83,
+      "actual": 1278916.83,
+      "passed": true
+    },
+    {
+      "id": "Q5E-diff-sums-zero",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5e filiallar üzrə fərqlərin cəmi = 0",
+      "expected": 0.0,
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "id": "Q5E-diff-nonzero-branches",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5e gəlir fərqi sıfırdan fərqli olan filial sayı (dəyişikliklər təsir edir)",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "id": "Q5E-diff-formula",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "5e revenue_diff = revenue_scd2 − revenue_scd1",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q4-versions",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "q4 ən çox dəyişən şəxsin bütün versiyaları (2 sətir)",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "id": "Q4-person",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "q4 tie-break: 2 versiyalı şəxslərin ən kiçik person_id-si",
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "id": "Q4-one-current",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "q4 sətirlərində cari versiya sayı",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "id": "Q4-contiguous",
+      "area": "5. Sorğu nəticələri (invariantlar)",
+      "check": "q4 versiyaları kəsilməzdir: [valid_from1, valid_to1) → [valid_to1=valid_from2, 9999-12-31)",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-injection.json",
+      "area": "6. Artefaktlar",
+      "check": "results/injection.json mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-explain_index.json",
+      "area": "6. Artefaktlar",
+      "check": "results/explain_index.json mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-scd2.json",
+      "area": "6. Artefaktlar",
+      "check": "results/scd2.json mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-fact_load.json",
+      "area": "6. Artefaktlar",
+      "check": "results/fact_load.json mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-load_dims.json",
+      "area": "6. Artefaktlar",
+      "check": "results/load_dims.json mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-validation.json",
+      "area": "6. Artefaktlar",
+      "check": "results/validation.json mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-query_timings.json",
+      "area": "6. Artefaktlar",
+      "check": "results/query_timings.json mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-injection-attacks",
+      "area": "6. Artefaktlar",
+      "check": "injection: bütün hücumlar unsafe-da işləyir, safe-da bloklanır",
+      "expected": [
+        5,
+        5,
+        5
+      ],
+      "actual": [
+        5,
+        5,
+        5
+      ],
+      "passed": true
+    },
+    {
+      "id": "ART-injection-testdb-deleted",
+      "area": "6. Artefaktlar",
+      "check": "injection: müvəqqəti test bazası silinib",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "ART-explain-slowest",
+      "area": "6. Artefaktlar",
+      "check": "explain_index: ən yavaş sorğu q5b_top3_items_monthly-dir",
+      "expected": "q5b_top3_items_monthly",
+      "actual": "q5b_top3_items_monthly",
+      "passed": true
+    },
+    {
+      "id": "ART-explain-files",
+      "area": "6. Artefaktlar",
+      "check": "explain_index: explain_before.txt və explain_after.txt mövcuddur",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ]
+}
