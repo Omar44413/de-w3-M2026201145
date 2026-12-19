@@ -1,0 +1,37 @@
+{
+  "student_id": "M2026201145",
+  "database": "DuckDB (SQLAlchemy)",
+  "repeats": 3,
+  "params": {
+    "year": 2026,
+    "top_n": 3,
+    "since": "2026-09-01"
+  },
+  "queries": [
+    {
+      "name": "q5a_branch_monthly",
+      "title": "5(a) Filiallar üzrə aylıq hadisə sayı və gəlir (CTE)",
+      "rows": 33,
+      "columns": [
+        "year",
+        "month",
+        "branch_name",
+        "events",
+        "tickets",
+        "revenue"
+      ],
+      "params": {
+        "year": 2026
+      },
+      "runs": 3,
+      "times_seconds": [
+        0.022859,
+        0.013839,
+        0.013229
+      ],
+      "median_seconds": 0.013839,
+      "min_seconds": 0.013229,
+      "max_seconds": 0.022859
+    }
+  ]
+}
