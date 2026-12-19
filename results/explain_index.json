@@ -1,0 +1,276 @@
+{
+  "student_id": "M2026201145",
+  "slowest_query": {
+    "name": "q5b_top3_items_monthly",
+    "reason": "highest median in results/query_timings.json",
+    "recorded_median_seconds": 0.017344,
+    "params": {
+      "year": 2026,
+      "top_n": 3
+    }
+  },
+  "runs_per_measurement": 7,
+  "before": {
+    "slowest_timing": {
+      "runs": 7,
+      "times_seconds": [
+        0.023689,
+        0.018381,
+        0.017346,
+        0.017117,
+        0.01695,
+        0.017772,
+        0.017483
+      ],
+      "median_seconds": 0.017483,
+      "min_seconds": 0.01695,
+      "max_seconds": 0.023689
+    },
+    "plan_summary": {
+      "total_time_text_seconds": 0.0129,
+      "cpu_time_seconds": 0.014097199999999999,
+      "total_bytes_read": 0,
+      "operators_in_order": [
+        "RESULT_COLLECTOR",
+        "EXPLAIN_ANALYZE",
+        "PROJECTION",
+        "ORDER_BY",
+        "PROJECTION",
+        "PROJECTION",
+        "PROJECTION",
+        "FILTER",
+        "PROJECTION",
+        "WINDOW",
+        "PROJECTION",
+        "PROJECTION",
+        "HASH_GROUP_BY",
+        "PROJECTION",
+        "PROJECTION",
+        "HASH_JOIN",
+        "HASH_JOIN",
+        "SEQ_SCAN",
+        "SEQ_SCAN",
+        "PROJECTION",
+        "SEQ_SCAN"
+      ],
+      "operator_counts": {
+        "RESULT_COLLECTOR": 1,
+        "EXPLAIN_ANALYZE": 1,
+        "PROJECTION": 10,
+        "ORDER_BY": 1,
+        "FILTER": 1,
+        "WINDOW": 1,
+        "HASH_GROUP_BY": 1,
+        "HASH_JOIN": 2,
+        "SEQ_SCAN": 3
+      },
+      "scans": [
+        {
+          "table": "w3_2026201145.main.fact_event",
+          "scan_type": "Sequential Scan",
+          "rows_scanned": 25000,
+          "estimated_cardinality": "25000",
+          "timing_seconds": 0.0004104
+        },
+        {
+          "table": "w3_2026201145.main.dim_item",
+          "scan_type": "Sequential Scan",
+          "rows_scanned": 300,
+          "estimated_cardinality": "300",
+          "timing_seconds": 4.41e-05
+        },
+        {
+          "table": "w3_2026201145.main.dim_date",
+          "scan_type": "Sequential Scan",
+          "rows_scanned": 332,
+          "estimated_cardinality": "332",
+          "timing_seconds": 1.66e-05
+        }
+      ],
+      "uses_index_scan": false
+    },
+    "all_queries_median_seconds": {
+      "q5a_branch_monthly": 0.013332,
+      "q5b_rank_alternative": 0.017582,
+      "q5b_top3_items_monthly": 0.017483,
+      "q5c_branch_monthly_growth": 0.015042,
+      "q5d_unused_items": 0.005467,
+      "q5d_unused_items_since": 0.00812,
+      "q5e_scd2_vs_scd1_branch_revenue": 0.013633
+    }
+  },
+  "after": {
+    "slowest_timing": {
+      "runs": 7,
+      "times_seconds": [
+        0.015646,
+        0.01664,
+        0.015004,
+        0.015529,
+        0.015948,
+        0.015219,
+        0.014994
+      ],
+      "median_seconds": 0.015529,
+      "min_seconds": 0.014994,
+      "max_seconds": 0.01664
+    },
+    "plan_summary": {
+      "total_time_text_seconds": 0.0118,
+      "cpu_time_seconds": 0.009484199999999998,
+      "total_bytes_read": 0,
+      "operators_in_order": [
+        "RESULT_COLLECTOR",
+        "EXPLAIN_ANALYZE",
+        "PROJECTION",
+        "ORDER_BY",
+        "PROJECTION",
+        "PROJECTION",
+        "PROJECTION",
+        "FILTER",
+        "PROJECTION",
+        "WINDOW",
+        "PROJECTION",
+        "PROJECTION",
+        "HASH_GROUP_BY",
+        "PROJECTION",
+        "PROJECTION",
+        "HASH_JOIN",
+        "HASH_JOIN",
+        "SEQ_SCAN",
+        "SEQ_SCAN",
+        "PROJECTION",
+        "SEQ_SCAN"
+      ],
+      "operator_counts": {
+        "RESULT_COLLECTOR": 1,
+        "EXPLAIN_ANALYZE": 1,
+        "PROJECTION": 10,
+        "ORDER_BY": 1,
+        "FILTER": 1,
+        "WINDOW": 1,
+        "HASH_GROUP_BY": 1,
+        "HASH_JOIN": 2,
+        "SEQ_SCAN": 3
+      },
+      "scans": [
+        {
+          "table": "w3_2026201145.main.fact_event",
+          "scan_type": "Sequential Scan",
+          "rows_scanned": 25000,
+          "estimated_cardinality": "25000",
+          "timing_seconds": 0.00039980000000000007
+        },
+        {
+          "table": "w3_2026201145.main.dim_item",
+          "scan_type": "Sequential Scan",
+          "rows_scanned": 300,
+          "estimated_cardinality": "300",
+          "timing_seconds": 4.7799999999999996e-05
+        },
+        {
+          "table": "w3_2026201145.main.dim_date",
+          "scan_type": "Sequential Scan",
+          "rows_scanned": 332,
+          "estimated_cardinality": "332",
+          "timing_seconds": 1.63e-05
+        }
+      ],
+      "uses_index_scan": false
+    },
+    "all_queries_median_seconds": {
+      "q5a_branch_monthly": 0.012973,
+      "q5b_rank_alternative": 0.016029,
+      "q5b_top3_items_monthly": 0.015529,
+      "q5c_branch_monthly_growth": 0.013659,
+      "q5d_unused_items": 0.005427,
+      "q5d_unused_items_since": 0.007621,
+      "q5e_scd2_vs_scd1_branch_revenue": 0.012232
+    }
+  },
+  "indexes_created": [
+    {
+      "index": "idx_fact_event_date_key",
+      "statement": "CREATE INDEX idx_fact_event_date_key   ON fact_event (date_key)",
+      "seconds": 0.0164
+    },
+    {
+      "index": "idx_fact_event_branch_key",
+      "statement": "CREATE INDEX idx_fact_event_branch_key ON fact_event (branch_key)",
+      "seconds": 0.0103
+    },
+    {
+      "index": "idx_fact_event_item_key",
+      "statement": "CREATE INDEX idx_fact_event_item_key   ON fact_event (item_key)",
+      "seconds": 0.014
+    },
+    {
+      "index": "idx_fact_event_person_key",
+      "statement": "CREATE INDEX idx_fact_event_person_key ON fact_event (person_key)",
+      "seconds": 0.0161
+    },
+    {
+      "index": "idx_dim_date_year_month",
+      "statement": "CREATE INDEX idx_dim_date_year_month   ON dim_date (year, month)",
+      "seconds": 0.0023
+    },
+    {
+      "index": "idx_dim_person_person_current",
+      "statement": "CREATE INDEX idx_dim_person_person_current ON dim_person (person_id, is_current)",
+      "seconds": 0.0022
+    }
+  ],
+  "plan_changed": false,
+  "index_scan_used_before": false,
+  "index_scan_used_after": false,
+  "side_experiment_multi_row_group": {
+    "rows": 9600000,
+    "batches": 12,
+    "row_groups": 84,
+    "query": "SELECT COUNT(*), SUM(v) FROM t WHERE i = 12345",
+    "without_index_before": {
+      "scan_type": "Sequential Scan",
+      "cpu_time_seconds": 0.06711439999999999,
+      "wall_times_seconds": [
+        0.020432,
+        0.018544,
+        0.019858,
+        0.019196,
+        0.019909
+      ],
+      "wall_median_seconds": 0.019858
+    },
+    "with_index": {
+      "scan_type": "Index Scan",
+      "cpu_time_seconds": 7.34e-05,
+      "wall_times_seconds": [
+        0.003457,
+        0.002725,
+        0.002117,
+        0.002055,
+        0.001998
+      ],
+      "wall_median_seconds": 0.002117
+    },
+    "without_index_after": {
+      "scan_type": "Sequential Scan",
+      "cpu_time_seconds": 0.08472860000000002,
+      "wall_times_seconds": [
+        0.018519,
+        0.020134,
+        0.018435,
+        0.018859,
+        0.019671
+      ],
+      "wall_median_seconds": 0.018859
+    },
+    "index_seconds": 2.3892,
+    "speedup_with_index": 9.38
+  },
+  "files": {
+    "before_text": "results/explain_before.txt",
+    "after_text": "results/explain_after.txt",
+    "before_json": "results/explain_before.json",
+    "after_json": "results/explain_after.json"
+  }
+}
