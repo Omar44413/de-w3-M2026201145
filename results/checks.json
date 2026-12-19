@@ -890,7 +890,7 @@
     {
       "id": "ART-explain-slowest",
       "area": "6. Artefaktlar",
-      "check": "explain_index: ən yavaş sorğu q5b_top3_items_monthly-dir",
+      "check": "explain_index: seçilmiş sorğu deliverable q5 sorğuları arasında ən yüksək medianlı sorğudur",
       "expected": "q5b_top3_items_monthly",
       "actual": "q5b_top3_items_monthly",
       "passed": true

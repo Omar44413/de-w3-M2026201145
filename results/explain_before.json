@@ -42,7 +42,7 @@
               "intermediate_rows": 33,
               "intermediate_size_bytes": 2640,
               "name": "PROJECTION",
-              "timing": 9e-06,
+              "timing": 6e-06,
               "type": "PROJECTION",
               "children": [
                 {
@@ -58,7 +58,7 @@
                   "intermediate_rows": 33,
                   "intermediate_size_bytes": 2013,
                   "name": "ORDER_BY",
-                  "timing": 0.0007122000000000001,
+                  "timing": 0.00044720000000000003,
                   "type": "ORDER_BY",
                   "children": [
                     {
@@ -79,7 +79,7 @@
                       "intermediate_rows": 33,
                       "intermediate_size_bytes": 2013,
                       "name": "PROJECTION",
-                      "timing": 3.6099999999999997e-05,
+                      "timing": 2.71e-05,
                       "type": "PROJECTION",
                       "children": [
                         {
@@ -100,7 +100,7 @@
                           "intermediate_rows": 33,
                           "intermediate_size_bytes": 2640,
                           "name": "PROJECTION",
-                          "timing": 3.7e-06,
+                          "timing": 2.8e-06,
                           "type": "PROJECTION",
                           "children": [
                             {
@@ -121,7 +121,7 @@
                               "intermediate_rows": 33,
                               "intermediate_size_bytes": 2640,
                               "name": "PROJECTION",
-                              "timing": 6.3e-06,
+                              "timing": 5.299999999999999e-06,
                               "type": "PROJECTION",
                               "children": [
                                 {
@@ -132,7 +132,7 @@
                                   "intermediate_rows": 33,
                                   "intermediate_size_bytes": 2904,
                                   "name": "FILTER",
-                                  "timing": 0.00026379999999999996,
+                                  "timing": 0.000198,
                                   "type": "FILTER",
                                   "children": [
                                     {
@@ -154,7 +154,7 @@
                                       "intermediate_rows": 3298,
                                       "intermediate_size_bytes": 290224,
                                       "name": "PROJECTION",
-                                      "timing": 1.43e-05,
+                                      "timing": 1.3000000000000001e-05,
                                       "type": "PROJECTION",
                                       "children": [
                                         {
@@ -165,7 +165,7 @@
                                           "intermediate_rows": 3298,
                                           "intermediate_size_bytes": 263840,
                                           "name": "WINDOW",
-                                          "timing": 0.0088945,
+                                          "timing": 0.0064779,
                                           "type": "WINDOW",
                                           "children": [
                                             {
@@ -185,7 +185,7 @@
                                               "intermediate_rows": 3298,
                                               "intermediate_size_bytes": 237456,
                                               "name": "PROJECTION",
-                                              "timing": 5.6200000000000004e-05,
+                                              "timing": 5.800000000000001e-05,
                                               "type": "PROJECTION",
                                               "children": [
                                                 {
@@ -205,7 +205,7 @@
                                                   "intermediate_rows": 3298,
                                                   "intermediate_size_bytes": 263840,
                                                   "name": "PROJECTION",
-                                                  "timing": 0.0001396,
+                                                  "timing": 0.0001337,
                                                   "type": "PROJECTION",
                                                   "children": [
                                                     {
@@ -228,7 +228,7 @@
                                                       "intermediate_rows": 3298,
                                                       "intermediate_size_bytes": 207774,
                                                       "name": "HASH_GROUP_BY",
-                                                      "timing": 0.0023858000000000004,
+                                                      "timing": 0.0027232000000000007,
                                                       "type": "HASH_GROUP_BY",
                                                       "children": [
                                                         {
@@ -248,7 +248,7 @@
                                                           "intermediate_rows": 25000,
                                                           "intermediate_size_bytes": 826768,
                                                           "name": "PROJECTION",
-                                                          "timing": 6.800000000000001e-06,
+                                                          "timing": 8.6e-06,
                                                           "type": "PROJECTION",
                                                           "children": [
                                                             {
@@ -268,7 +268,7 @@
                                                               "intermediate_rows": 25000,
                                                               "intermediate_size_bytes": 826768,
                                                               "name": "PROJECTION",
-                                                              "timing": 0.0001815,
+                                                              "timing": 0.000351,
                                                               "type": "PROJECTION",
                                                               "children": [
                                                                 {
@@ -280,7 +280,7 @@
                                                                   "intermediate_rows": 25000,
                                                                   "intermediate_size_bytes": 1328536,
                                                                   "name": "HASH_JOIN",
-                                                                  "timing": 0.0005938,
+                                                                  "timing": 0.00037180000000000004,
                                                                   "type": "HASH_JOIN",
                                                                   "children": [
                                                                     {
@@ -292,7 +292,7 @@
                                                                       "intermediate_rows": 25000,
                                                                       "intermediate_size_bytes": 1350000,
                                                                       "name": "HASH_JOIN",
-                                                                      "timing": 0.0003172,
+                                                                      "timing": 0.0003187,
                                                                       "type": "HASH_JOIN",
                                                                       "children": [
                                                                         {
@@ -316,7 +316,7 @@
                                                                           "name": "SEQ_SCAN",
                                                                           "row_groups_scanned": 1,
                                                                           "rows_scanned": 25000,
-                                                                          "timing": 0.0004104,
+                                                                          "timing": 0.00045820000000000013,
                                                                           "total_row_groups_to_scan": 1,
                                                                           "type": "TABLE_SCAN"
                                                                         },
@@ -337,7 +337,7 @@
                                                                           "name": "SEQ_SCAN",
                                                                           "row_groups_scanned": 1,
                                                                           "rows_scanned": 300,
-                                                                          "timing": 4.41e-05,
+                                                                          "timing": 4.55e-05,
                                                                           "total_row_groups_to_scan": 1,
                                                                           "type": "TABLE_SCAN"
                                                                         }
@@ -355,7 +355,7 @@
                                                                       "intermediate_rows": 332,
                                                                       "intermediate_size_bytes": 2324,
                                                                       "name": "PROJECTION",
-                                                                      "timing": 5.2e-06,
+                                                                      "timing": 4e-06,
                                                                       "type": "PROJECTION",
                                                                       "children": [
                                                                         {
@@ -374,7 +374,7 @@
                                                                           "name": "SEQ_SCAN",
                                                                           "row_groups_scanned": 1,
                                                                           "rows_scanned": 332,
-                                                                          "timing": 1.66e-05,
+                                                                          "timing": 1.56e-05,
                                                                           "total_row_groups_to_scan": 1,
                                                                           "type": "TABLE_SCAN"
                                                                         }
@@ -414,73 +414,73 @@
     }
   ],
   "optimizer": {
-    "aggregate_function_rewriter": 1.32e-05,
+    "aggregate_function_rewriter": 1.26e-05,
     "aggregate_reuse": 1.25e-05,
-    "build_side_probe_side": 4.12e-05,
-    "column_lifetime": 5.29e-05,
-    "common_aggregate": 1.02e-05,
-    "common_subexpressions": 1.41e-05,
-    "common_subplan": 8.1e-05,
-    "cte_filter_pusher": 1.5e-06,
-    "cte_inlining": 1.32e-05,
+    "build_side_probe_side": 4e-05,
+    "column_lifetime": 5.06e-05,
+    "common_aggregate": 9.7e-06,
+    "common_subexpressions": 1.32e-05,
+    "common_subplan": 7.58e-05,
+    "cte_filter_pusher": 1.6e-06,
+    "cte_inlining": 1.18e-05,
     "deliminator": 1.8e-06,
-    "duplicate_groups": 2.84e-05,
+    "duplicate_groups": 2.57e-05,
     "empty_result_pullup": 1.1e-06,
-    "expression_rewriter": 0.0001607,
-    "filter_pullup": 1.41e-05,
-    "filter_pushdown": 0.0001177,
-    "grouping_sets": 4.1e-06,
-    "in_clause": 2.7e-06,
-    "join_elimination": 3.3e-05,
-    "join_filter_pushdown": 0.0001137,
-    "join_order": 0.000318,
-    "late_materialization": 2e-06,
-    "limit_pushdown": 7e-07,
-    "outer_join_simplification": 1.76e-05,
-    "partial_aggregate_pushdown": 2.26e-05,
-    "partitioned_execution": 1.6e-06,
-    "projection_placement": 0.000197,
-    "projection_pullup": 2.51e-05,
-    "redundant_order_keys": 2.13e-05,
+    "expression_rewriter": 0.0001467,
+    "filter_pullup": 1.29e-05,
+    "filter_pushdown": 0.0001089,
+    "grouping_sets": 4e-06,
+    "in_clause": 2.6e-06,
+    "join_elimination": 3.19e-05,
+    "join_filter_pushdown": 0.0001006,
+    "join_order": 0.0003006,
+    "late_materialization": 1.9e-06,
+    "limit_pushdown": 1e-06,
+    "outer_join_simplification": 1.75e-05,
+    "partial_aggregate_pushdown": 2.18e-05,
+    "partitioned_execution": 1.1e-06,
+    "projection_placement": 0.0001874,
+    "projection_pullup": 2.45e-05,
+    "redundant_order_keys": 2.09e-05,
     "regex_range": 1.1e-06,
-    "reorder_filter": 9.8e-06,
-    "row_group_pruner": 9e-07,
-    "row_number_rewriter": 1.4e-06,
-    "sampling_pushdown": 6e-07,
+    "reorder_filter": 1e-05,
+    "row_group_pruner": 8e-07,
+    "row_number_rewriter": 1.1e-06,
+    "sampling_pushdown": 7e-07,
     "scalar_fn_pushdown": 1.2e-06,
     "self_join_aggregate": 3.1e-06,
-    "statistics_propagation": 0.0006118,
+    "statistics_propagation": 0.000582,
     "top_n": 6e-07,
-    "top_n_window_elimination": 1.32e-05,
-    "total_time": 0.0023036,
-    "type_pushdown": 1.5e-06,
-    "unnest_rewriter": 1.7e-06,
-    "unused_columns": 0.0001756,
+    "top_n_window_elimination": 1.26e-05,
+    "total_time": 0.0021594,
+    "type_pushdown": 1.7e-06,
+    "unnest_rewriter": 1.6e-06,
+    "unused_columns": 0.0001603,
     "window_self_join": 5.4e-06
   },
   "physical_planner": {
-    "column_binding": 3.89e-05,
-    "create_plan": 0.0001057,
-    "resolve_types": 3.7e-06,
-    "total_time": 0.0001656
+    "column_binding": 3.28e-05,
+    "create_plan": 9.48e-05,
+    "resolve_types": 3.5e-06,
+    "total_time": 0.0001446
   },
   "planner": {
-    "binding_time": 0.0009283,
-    "total_time": 0.0013074
+    "binding_time": 0.0008534,
+    "total_time": 0.0011901
   },
   "query": {
-    "cpu_time": 0.014097199999999999,
+    "cpu_time": 0.011665700000000001,
     "sql": "EXPLAIN (ANALYZE, FORMAT JSON) -- 5(b) Hər ay üçün TOP-3 film (gəlirə görə), DENSE_RANK + QUALIFY ilə.\n-- Parametrlər: $1 — hesabat ili; $2 — seçilən element sayı (3).\n--\n-- Niyə DENSE_RANK, RANK deyil?\n--   * RANK bərabər gəlirlərə eyni yer verir və növbəti yeri buraxır: iki film\n--     3-cü yeri bölüşərsə, RANK(…,3) iki sətir qaytarır (3,3) və nəticə 3 yox,\n--     4 film ola bilər; həmçinin bərabərlik sıxsdırıcı seçimi subyektiv edir.\n--   * DENSE_RANK bərabər gəlirlərə eyni dərəcə verir, amma yer atlamır:\n--     \"top_n dərəcə\" dəqiq $2 fərqli gəlir səviyyəsi deməkdir.\n--   * Bərabərlik pozucu (tie-breaker) yalnız nəticənin göstərilmə sırasındadır\n--     (item_id), rəqəmi dəyişmir.\n-- QUALIFY pəncərə funksiyasını WHERE kimi alt-sorğusuz süzməyə imkan verir.\n\nWITH item_monthly AS (\n    SELECT d.year,\n           d.month,\n           i.item_key,\n           i.item_id,\n           i.title,\n           i.category,\n           COUNT(*)                       AS events,\n           SUM(f.quantity)                AS tickets,\n           CAST(ROUND(SUM(f.revenue), 2) AS DECIMAL(14, 2)) AS revenue\n    FROM fact_event AS f\n    JOIN dim_date AS d ON d.date_key = f.date_key\n    JOIN dim_item AS i ON i.item_key = f.item_key\n    WHERE d.year = CAST($1 AS SMALLINT)\n    GROUP BY d.year, d.month, i.item_key, i.item_id, i.title, i.category\n)\nSELECT year,\n       month,\n       DENSE_RANK() OVER (PARTITION BY year, month ORDER BY revenue DESC) AS revenue_rank,\n       item_id,\n       title,\n       category,\n       events,\n       tickets,\n       revenue\nFROM item_monthly\nQUALIFY DENSE_RANK() OVER (PARTITION BY year, month ORDER BY revenue DESC) <= CAST($2 AS INTEGER)\nORDER BY month, revenue_rank, revenue DESC, item_id;\n",
     "total_intermediate_rows": 142652,
     "total_intermediate_size_bytes": 6077036,
     "total_row_groups_scanned": 3,
     "total_row_groups_to_scan": 3,
     "total_rows_scanned": 25632,
-    "total_time": 0.0133693
+    "total_time": 0.0118275
   },
   "system": {
-    "blocked_thread_time": 0.0053739999999999994,
-    "peak_buffer_memory": 12910896,
+    "blocked_thread_time": 0.00053,
+    "peak_buffer_memory": 13517104,
     "peak_streaming_buffer_size": 0,
     "peak_temp_dir_size": 0,
     "total_bytes_spilled": 0,

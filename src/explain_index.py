@@ -22,7 +22,7 @@ from pathlib import Path
 
 from sqlalchemy import text
 
-from config import OUTPUT_DIR, QUERY_DIR
+from config import OUTPUT_DIR, QUERY_ALTERNATIVES, QUERY_DIR
 from db import fetch_df, get_engine, read_query
 from run_queries import default_params, discover_queries, used_params
 from outputs import write_json
@@ -224,7 +224,8 @@ def main() -> dict:
     if not timings_path.exists():
         raise SystemExit("run src/run_queries.py first (results/query_timings.json missing)")
     recorded = json.loads(timings_path.read_text(encoding="utf-8"))
-    slowest_entry = max(recorded["queries"], key=lambda item: item["median_seconds"])
+    candidates = [q for q in recorded["queries"] if q["name"] not in QUERY_ALTERNATIVES]
+    slowest_entry = max(candidates, key=lambda item: item["median_seconds"])
     slowest = slowest_entry["name"]
 
     engine = get_engine()
@@ -269,7 +270,7 @@ def main() -> dict:
         "student_id": "M2026201145",
         "slowest_query": {
             "name": slowest,
-            "reason": "highest median in results/query_timings.json",
+            "reason": "highest median in results/query_timings.json among the deliverable q5 queries (comparison variant q5b_rank_alternative excluded)",
             "recorded_median_seconds": slowest_entry["median_seconds"],
             "params": slowest_params,
         },

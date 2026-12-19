@@ -2,7 +2,7 @@
 
 - SQL: `queries/q5e_scd2_vs_scd1_branch_revenue.sql`
 - Parametrlər (bind): `{}`
-- Sətir sayı: 3 · median icra vaxtı: 0.013988 s (3 ölçmə: [0.023494, 0.013988, 0.013163])
+- Sətir sayı: 3 · median icra vaxtı: 0.013817 s (3 ölçmə: [0.013817, 0.014228, 0.013418])
 
 | branch_name | events_scd2 | revenue_scd2 | events_scd1 | revenue_scd1 | events_diff | revenue_diff_scd2_minus_scd1 | diff_pct_of_scd1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 - SQL: `queries/q5a_branch_monthly.sql`
 - Parametrlər (bind): `{"year": 2026}`
-- Sətir sayı: 33 · median icra vaxtı: 0.013839 s (3 ölçmə: [0.022859, 0.013839, 0.013229])
+- Sətir sayı: 33 · median icra vaxtı: 0.013834 s (3 ölçmə: [0.022698, 0.013297, 0.013834])
 
 | year | month | branch_name | events | tickets | revenue |
 | --- | --- | --- | --- | --- | --- |

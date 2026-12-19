@@ -96,7 +96,7 @@ OK   [ART-validation.json] results/validation.json mövcuddur | gözlənilən=Tr
 OK   [ART-query_timings.json] results/query_timings.json mövcuddur | gözlənilən=True faktiki=True
 OK   [ART-injection-attacks] injection: bütün hücumlar unsafe-da işləyir, safe-da bloklanır | gözlənilən=[5, 5, 5] faktiki=[5, 5, 5]
 OK   [ART-injection-testdb-deleted] injection: müvəqqəti test bazası silinib | gözlənilən=True faktiki=True
-OK   [ART-explain-slowest] explain_index: ən yavaş sorğu q5b_top3_items_monthly-dir | gözlənilən='q5b_top3_items_monthly' faktiki='q5b_top3_items_monthly'
+OK   [ART-explain-slowest] explain_index: seçilmiş sorğu deliverable q5 sorğuları arasında ən yüksək medianlı sorğudur | gözlənilən='q5b_top3_items_monthly' faktiki='q5b_top3_items_monthly'
 OK   [ART-explain-files] explain_index: explain_before.txt və explain_after.txt mövcuddur | gözlənilən=True faktiki=True
 
 NƏTİCƏ: 87/87 yoxlama keçdi

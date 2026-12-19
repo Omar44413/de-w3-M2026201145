@@ -1,5 +1,6 @@
--- 5(f) İndekslər: ən yavaş sorğunun (q5b_top3_items_monthly) planını
--- EXPLAIN ANALYZE ilə indeksdən ƏVVƏL və SONRA müqayisə etmək üçün.
+-- 5(f) İndekslər: ən yavaş sorğunun (results/query_timings.json üzrə ən yüksək
+-- medianlı q5 sorğusu) planını EXPLAIN ANALYZE ilə indeksdən ƏVVƏL və SONRA
+-- müqayisə etmək üçün.
 -- Skript təkrar işə salına bilər: əvvəlcə köhnə indeksləri silir, sonra yaradır.
 -- (DuckDB-də indekslər ART-dır; aşağıdakılar join və filtr açarlarını əhatə edir.)
 

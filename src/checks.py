@@ -460,7 +460,10 @@ def main() -> dict:
         c.add("ART-injection-attacks", "6. Artefaktlar", "injection: bütün hücumlar unsafe-da işləyir, safe-da bloklanır", [5, 5, 5], [inj["summary"]["attacks_total"], inj["summary"]["attacks_worked_on_unsafe"], inj["summary"]["attacks_blocked_by_safe"]])
         c.add("ART-injection-testdb-deleted", "6. Artefaktlar", "injection: müvəqqəti test bazası silinib", True, bool(inj["summary"]["test_db_deleted"]))
         exp = json.loads((OUTPUT_DIR / "explain_index.json").read_text(encoding="utf-8"))
-        c.add("ART-explain-slowest", "6. Artefaktlar", "explain_index: ən yavaş sorğu q5b_top3_items_monthly-dir", "q5b_top3_items_monthly", exp["slowest_query"]["name"])
+        recorded = json.loads((OUTPUT_DIR / "query_timings.json").read_text(encoding="utf-8"))
+        canonical = [q for q in recorded["queries"] if q["name"] != "q5b_rank_alternative"]
+        slowest_as_recorded = max(canonical, key=lambda item: item["median_seconds"])["name"]
+        c.add("ART-explain-slowest", "6. Artefaktlar", "explain_index: seçilmiş sorğu deliverable q5 sorğuları arasında ən yüksək medianlı sorğudur", slowest_as_recorded, exp["slowest_query"]["name"])
         c.add("ART-explain-files", "6. Artefaktlar", "explain_index: explain_before.txt və explain_after.txt mövcuddur", True, all((OUTPUT_DIR / p).exists() for p in ("explain_before.txt", "explain_after.txt")))
     finally:
         engine.dispose()

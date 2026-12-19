@@ -54,6 +54,10 @@ SCHEMA_SQL = ROOT / "schema.sql"
 
 TABLE_NAMES = ("dim_date", "dim_branch", "dim_item", "dim_person", "fact_event")
 
+# Results-only comparison query (not a deliverable query of section 5): excluded
+# when explaining the slowest deliverable query in 5(f).
+QUERY_ALTERNATIVES = {"q5b_rank_alternative"}
+
 
 def ensure_dirs() -> None:
     for path in (RAW_DIR, DB_DIR, OUTPUT_DIR, SCREENSHOT_DIR, QUERY_DIR):
